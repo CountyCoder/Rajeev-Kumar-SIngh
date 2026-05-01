@@ -7,511 +7,269 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink:       #0D1B2A;
-  --ink-mid:   #1A2F4A;
-  --ink-soft:  #243F61;
-  --gold:      #C49A2A;
-  --gold-lt:   #DDB84A;
-  --gold-pale: #F5E8BE;
-  --sand:      #F6F2EA;
-  --sand-dk:   #EDE6D6;
-  --white:     #FFFFFF;
-  --muted:     #5C6B7E;
-  --border:    rgba(13,27,42,0.10);
-  --r:         10px;
-  --sh:        0 2px 20px rgba(13,27,42,0.07);
-  --sh-lg:     0 12px 48px rgba(13,27,42,0.12);
+  --ink:#0D1B2A; --ink-mid:#1A2F4A; --ink-soft:#243F61;
+  --gold:#C49A2A; --gold-lt:#DDB84A; --gold-pale:#F5E8BE;
+  --sand:#F6F2EA; --sand-dk:#EDE6D6; --white:#FFFFFF;
+  --muted:#5C6B7E; --border:rgba(13,27,42,0.10);
+  --r:10px; --sh:0 2px 20px rgba(13,27,42,0.07); --sh-lg:0 12px 48px rgba(13,27,42,0.12);
+  --danger:#e53935; --danger-lt:#ffebee;
 }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;min-height:100vh;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--sand-dk);}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  font-family:'Plus Jakarta Sans',sans-serif;
-  background:var(--sand);
-  color:var(--ink);
-  line-height:1.7;
-  min-height:100vh;
-}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:var(--ink);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-shadow:0 1px 0 rgba(255,255,255,0.06),0 4px 24px rgba(0,0,0,0.3);}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Libre Baskerville',serif;font-size:15px;color:var(--sand);letter-spacing:0.2px;white-space:nowrap;cursor:pointer;}
+.brand-mark{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink);flex-shrink:0;}
+.nav-links{display:flex;align-items:center;list-style:none;}
+.nav-links li a{display:block;padding:6px 11px;color:rgba(246,242,234,0.65);text-decoration:none;font-size:12.5px;border-radius:6px;transition:all 0.15s;}
+.nav-links li a:hover,.nav-links li a.active{color:var(--gold-lt);background:rgba(196,154,42,0.12);}
+.admin-btn{font-family:'Plus Jakarta Sans',sans-serif;background:transparent;border:1px solid rgba(196,154,42,0.35);color:var(--gold);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;transition:all 0.15s;margin-left:10px;display:flex;align-items:center;gap:5px;}
+.admin-btn:hover{background:rgba(196,154,42,0.1);border-color:var(--gold);}
+.admin-btn.on{color:#4caf50;border-color:rgba(76,175,80,0.4);}
 
-/* ─── SCROLLBAR ─── */
-::-webkit-scrollbar { width:5px; }
-::-webkit-scrollbar-track { background:var(--sand-dk); }
-::-webkit-scrollbar-thumb { background:var(--gold); border-radius:10px; }
+/* PAGES */
+.page{display:none;padding-top:60px;min-height:100vh;animation:fadeUp 0.3s ease;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 
-/* ─── NAV ─── */
-nav {
-  position:fixed; top:0; left:0; right:0; z-index:900;
-  background:var(--ink);
-  height:60px;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:0 40px;
-  box-shadow:0 1px 0 rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.3);
-}
-.brand {
-  display:flex; align-items:center; gap:12px;
-  font-family:'Libre Baskerville',serif;
-  font-size:15px; color:var(--sand);
-  letter-spacing:0.2px; white-space:nowrap; text-decoration:none;
-  cursor:pointer;
-}
-.brand-mark {
-  width:32px; height:32px; border-radius:50%;
-  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
-  display:flex; align-items:center; justify-content:center;
-  font-size:13px; font-weight:700; color:var(--ink);
-  flex-shrink:0;
-}
-.nav-links { display:flex; align-items:center; gap:0; list-style:none; }
-.nav-links li a {
-  display:block; padding:6px 12px;
-  color:rgba(246,242,234,0.65);
-  text-decoration:none; font-size:13px; font-weight:400;
-  border-radius:6px; transition:all 0.15s; letter-spacing:0.1px;
-}
-.nav-links li a:hover, .nav-links li a.active {
-  color:var(--gold-lt); background:rgba(196,154,42,0.12);
-}
-.admin-btn {
-  font-family:'Plus Jakarta Sans',sans-serif;
-  background:transparent; border:1px solid rgba(196,154,42,0.35);
-  color:var(--gold); padding:6px 14px; border-radius:6px;
-  font-size:12px; cursor:pointer; transition:all 0.15s; margin-left:12px;
-  display:flex; align-items:center; gap:5px;
-}
-.admin-btn:hover { background:rgba(196,154,42,0.1); border-color:var(--gold); }
-.admin-btn.on { color:#4caf50; border-color:rgba(76,175,80,0.4); }
+/* HERO */
+.hero{background:var(--ink);display:grid;grid-template-columns:1fr 420px;min-height:calc(100vh - 60px);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:520px;top:-120px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(196,154,42,0.08);pointer-events:none;}
+.hero::after{content:'';position:absolute;right:440px;bottom:-180px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(196,154,42,0.06);pointer-events:none;}
+.hero-text{padding:72px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(196,154,42,0.12);border:1px solid rgba(196,154,42,0.25);color:var(--gold-lt);padding:5px 14px;border-radius:20px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:24px;width:fit-content;font-family:'JetBrains Mono',monospace;}
+.hero h1{font-family:'Libre Baskerville',serif;font-size:56px;color:var(--white);line-height:1.08;margin-bottom:6px;font-weight:700;}
+.hero h1 .name-last{color:var(--gold-lt);}
+.hero-subtitle{color:rgba(246,242,234,0.55);margin-bottom:28px;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.hero-roles{margin-bottom:32px;display:flex;flex-direction:column;gap:10px;}
+.role-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:10px 16px;border-radius:8px;width:fit-content;}
+.role-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.role-pill-text{font-size:14px;color:rgba(246,242,234,0.82);}
+.hero-bio{font-size:15px;color:rgba(246,242,234,0.65);max-width:500px;line-height:1.80;margin-bottom:36px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:var(--ink);padding:12px 28px;border-radius:8px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-1px);box-shadow:0 6px 20px rgba(196,154,42,0.3);}
+.btn-outline-lt{background:transparent;color:var(--sand);border:1px solid rgba(246,242,234,0.2);padding:12px 28px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.btn-outline-lt:hover{border-color:var(--gold-lt);color:var(--gold-lt);}
+.hero-stats{display:flex;gap:32px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.07);}
+.hstat-num{font-family:'Libre Baskerville',serif;font-size:32px;color:var(--gold);display:block;line-height:1;}
+.hstat-lbl{font-size:11px;color:rgba(246,242,234,0.45);margin-top:4px;letter-spacing:0.5px;}
+.hero-photo-panel{background:rgba(255,255,255,0.025);border-left:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 40px;gap:24px;position:relative;z-index:2;}
+.photo-frame{width:220px;height:220px;border-radius:50%;border:3px solid rgba(196,154,42,0.35);overflow:hidden;box-shadow:0 0 0 8px rgba(196,154,42,0.07),0 24px 60px rgba(0,0,0,0.4);}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.photo-fallback{width:100%;height:100%;background:linear-gradient(145deg,var(--ink-mid),var(--ink-soft));display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:60px;color:var(--gold);}
+.info-chips{display:flex;flex-direction:column;gap:8px;width:100%;}
+.info-chip{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(246,242,234,0.68);}
+.info-chip-ic{font-size:15px;flex-shrink:0;}
+.links-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.ext-link{display:inline-flex;align-items:center;gap:5px;background:rgba(196,154,42,0.12);border:1px solid rgba(196,154,42,0.25);color:var(--gold-lt);padding:6px 13px;border-radius:6px;font-size:12px;text-decoration:none;font-family:'JetBrains Mono',monospace;transition:all 0.15s;}
+.ext-link:hover{background:rgba(196,154,42,0.22);}
 
-/* ─── PAGES ─── */
-.page { display:none; padding-top:60px; min-height:100vh; animation:fadeUp 0.3s ease; }
-.page.active { display:block; }
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(10px); }
-  to   { opacity:1; transform:translateY(0); }
-}
+/* SECTION */
+.sec{padding:64px 52px;}
+.sec-w{background:var(--white);}
+.sec-title{font-family:'Libre Baskerville',serif;font-size:34px;color:var(--ink);margin-bottom:6px;}
+.sec-sub{font-size:14.5px;color:var(--muted);margin-bottom:36px;}
+.gold-bar{width:40px;height:2.5px;background:var(--gold);border-radius:2px;margin:8px 0 20px;}
 
-/* ─── HERO ─── */
-.hero {
-  background:var(--ink);
-  display:grid; grid-template-columns:1fr 420px;
-  min-height:calc(100vh - 60px);
-  position:relative; overflow:hidden;
-}
-/* decorative rings */
-.hero::before {
-  content:'';
-  position:absolute; right:520px; top:-120px;
-  width:500px; height:500px; border-radius:50%;
-  border:1px solid rgba(196,154,42,0.08);
-  pointer-events:none;
-}
-.hero::after {
-  content:'';
-  position:absolute; right:440px; bottom:-180px;
-  width:340px; height:340px; border-radius:50%;
-  border:1px solid rgba(196,154,42,0.06);
-  pointer-events:none;
-}
-.hero-text {
-  padding:72px 56px;
-  display:flex; flex-direction:column; justify-content:center;
-  position:relative; z-index:2;
-}
-.hero-eyebrow {
-  display:inline-flex; align-items:center; gap:8px;
-  background:rgba(196,154,42,0.12); border:1px solid rgba(196,154,42,0.25);
-  color:var(--gold-lt); padding:5px 14px; border-radius:20px;
-  font-size:11px; letter-spacing:1.1px; text-transform:uppercase;
-  margin-bottom:24px; width:fit-content;
-  font-family:'JetBrains Mono',monospace;
-}
-.hero h1 {
-  font-family:'Libre Baskerville',serif;
-  font-size:56px; color:var(--white); line-height:1.08;
-  margin-bottom:6px; font-weight:700;
-}
-.hero h1 .name-last { color:var(--gold-lt); }
-.hero-subtitle {
-  font-size:15px; color:rgba(246,242,234,0.55);
-  margin-bottom:28px; letter-spacing:0.15px;
-  font-family:'JetBrains Mono',monospace; font-size:12px;
-}
-.hero-roles { margin-bottom:32px; display:flex; flex-direction:column; gap:10px; }
-.role-pill {
-  display:inline-flex; align-items:center; gap:10px;
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-  padding:10px 16px; border-radius:8px; width:fit-content;
-}
-.role-pill-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
-.role-pill-text { font-size:14px; color:rgba(246,242,234,0.82); }
-.hero-bio {
-  font-size:15px; color:rgba(246,242,234,0.65);
-  max-width:500px; line-height:1.80; margin-bottom:36px;
-}
-.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
-.btn-primary {
-  background:var(--gold); color:var(--ink);
-  padding:12px 28px; border-radius:8px; border:none;
-  font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:14px;
-  cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-block;
-}
-.btn-primary:hover { background:var(--gold-lt); transform:translateY(-1px); box-shadow:0 6px 20px rgba(196,154,42,0.3); }
-.btn-outline-lt {
-  background:transparent; color:var(--sand);
-  border:1px solid rgba(246,242,234,0.2);
-  padding:12px 28px; border-radius:8px;
-  font-family:'Plus Jakarta Sans',sans-serif; font-size:14px;
-  cursor:pointer; transition:all 0.2s;
-}
-.btn-outline-lt:hover { border-color:var(--gold-lt); color:var(--gold-lt); }
-.hero-stats {
-  display:flex; gap:32px; margin-top:44px;
-  padding-top:32px; border-top:1px solid rgba(255,255,255,0.07);
-}
-.hstat-num {
-  font-family:'Libre Baskerville',serif; font-size:32px; color:var(--gold);
-  display:block; line-height:1;
-}
-.hstat-lbl { font-size:11px; color:rgba(246,242,234,0.45); margin-top:4px; letter-spacing:0.5px; }
+/* RESEARCH CARDS */
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.r-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:26px;transition:all 0.22s;position:relative;overflow:hidden;}
+.r-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:0.3s;}
+.r-card:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);}
+.r-card:hover::after{transform:scaleY(1);}
+.r-ic{font-size:26px;margin-bottom:12px;}
+.r-t{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--ink);margin-bottom:7px;}
+.r-d{font-size:13.5px;color:var(--muted);line-height:1.65;}
 
-/* Hero photo panel */
-.hero-photo-panel {
-  background:rgba(255,255,255,0.025);
-  border-left:1px solid rgba(255,255,255,0.06);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:48px 40px; gap:24px; position:relative; z-index:2;
-}
-.photo-frame {
-  width:220px; height:220px; border-radius:50%;
-  border:3px solid rgba(196,154,42,0.35);
-  overflow:hidden; position:relative;
-  box-shadow:0 0 0 8px rgba(196,154,42,0.07), 0 24px 60px rgba(0,0,0,0.4);
-}
-.photo-frame img {
-  width:100%; height:100%; object-fit:cover; object-position:center top;
-  display:block;
-}
-.photo-fallback {
-  width:100%; height:100%;
-  background:linear-gradient(145deg,var(--ink-mid),var(--ink-soft));
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Libre Baskerville',serif; font-size:60px; color:var(--gold);
-}
-.info-chips { display:flex; flex-direction:column; gap:8px; width:100%; }
-.info-chip {
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
-  border-radius:8px; padding:10px 14px;
-  display:flex; align-items:center; gap:10px;
-  font-size:12.5px; color:rgba(246,242,234,0.68);
-}
-.info-chip-ic { font-size:15px; flex-shrink:0; }
-.links-row {
-  display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
-}
-.ext-link {
-  display:inline-flex; align-items:center; gap:5px;
-  background:rgba(196,154,42,0.12); border:1px solid rgba(196,154,42,0.25);
-  color:var(--gold-lt); padding:6px 13px; border-radius:6px;
-  font-size:12px; text-decoration:none; font-family:'JetBrains Mono',monospace;
-  transition:all 0.15s;
-}
-.ext-link:hover { background:rgba(196,154,42,0.2); }
+/* ADMIN CONTROLS on cards */
+.card-admin-bar{display:none;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
+.admin-active .card-admin-bar{display:flex;}
+.ca-btn{font-size:11.5px;padding:4px 10px;border-radius:5px;border:1px solid var(--border);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.15s;background:var(--white);}
+.ca-btn.edit{color:var(--ink-mid);} .ca-btn.edit:hover{background:var(--sand-dk);}
+.ca-btn.del{color:var(--danger);border-color:rgba(229,57,53,0.25);} .ca-btn.del:hover{background:var(--danger-lt);}
 
-/* ─── SECTION ─── */
-.sec { padding:64px 52px; }
-.sec-w { background:var(--white); }
-.sec-title {
-  font-family:'Libre Baskerville',serif; font-size:34px;
-  color:var(--ink); margin-bottom:6px;
-}
-.sec-sub { font-size:14.5px; color:var(--muted); margin-bottom:36px; }
-.gold-bar { width:40px; height:2.5px; background:var(--gold); border-radius:2px; margin:8px 0 20px; }
+/* PUBLICATIONS */
+.pub-list{display:flex;flex-direction:column;gap:14px;}
+.pub-card{background:var(--sand);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:20px 24px;transition:box-shadow 0.2s;position:relative;}
+.pub-card:hover{box-shadow:var(--sh);}
+.pub-venue{display:inline-block;background:var(--ink);color:var(--gold-lt);font-size:10.5px;letter-spacing:0.8px;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-bottom:9px;font-family:'JetBrains Mono',monospace;}
+.pub-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:5px;line-height:1.4;}
+.pub-authors{font-size:13px;color:var(--muted);margin-bottom:3px;}
+.pub-authors strong{color:var(--ink-mid);}
+.pub-meta{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;}
+.pub-cite{color:var(--gold);font-weight:500;}
+.pub-links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;}
+.pub-link{font-size:12px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--border);padding:3px 11px;border-radius:5px;transition:all 0.15s;}
+.pub-link:hover{background:var(--ink);color:var(--gold-lt);border-color:var(--ink);}
+.pub-del-btn{position:absolute;top:14px;right:14px;display:none;background:none;border:none;cursor:pointer;font-size:16px;color:var(--danger);opacity:0.6;transition:opacity 0.15s;}
+.pub-del-btn:hover{opacity:1;}
+.admin-active .pub-del-btn{display:block;}
 
-/* ─── RESEARCH CARDS ─── */
-.r-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.r-card {
-  background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); padding:26px;
-  transition:all 0.22s; position:relative; overflow:hidden;
-  cursor:default;
-}
-.r-card::after {
-  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
-  background:var(--gold); transform:scaleY(0); transform-origin:bottom; transition:0.3s;
-}
-.r-card:hover { box-shadow:var(--sh-lg); transform:translateY(-3px); }
-.r-card:hover::after { transform:scaleY(1); }
-.r-ic { font-size:26px; margin-bottom:12px; }
-.r-t { font-family:'Libre Baskerville',serif; font-size:17px; color:var(--ink); margin-bottom:7px; }
-.r-d { font-size:13.5px; color:var(--muted); line-height:1.65; }
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.blog-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all 0.22s;position:relative;}
+.blog-card:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);}
+.blog-thumb{height:150px;background:linear-gradient(135deg,var(--ink) 0%,var(--ink-soft) 100%);display:flex;align-items:center;justify-content:center;font-size:42px;}
+.blog-body{padding:22px;}
+.blog-tag{display:inline-block;background:rgba(196,154,42,0.12);color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:0.9px;padding:3px 9px;border-radius:4px;margin-bottom:10px;font-family:'JetBrains Mono',monospace;}
+.blog-title{font-family:'Libre Baskerville',serif;font-size:18px;color:var(--ink);margin-bottom:9px;line-height:1.35;}
+.blog-exc{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:12px;}
+.blog-meta-row{font-size:12px;color:var(--muted);display:flex;gap:14px;}
+.read-more-btn{margin-top:12px;display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink-mid);font-weight:500;border:none;border-bottom:1px solid var(--gold);padding-bottom:1px;cursor:pointer;background:none;font-family:'Plus Jakarta Sans',sans-serif;transition:color 0.15s;}
+.read-more-btn:hover{color:var(--gold);}
+.blog-del-btn{position:absolute;top:10px;right:10px;display:none;background:rgba(229,57,53,0.1);border:1px solid rgba(229,57,53,0.25);border-radius:5px;padding:3px 8px;font-size:11px;color:var(--danger);cursor:pointer;}
+.admin-active .blog-del-btn{display:block;}
 
-/* ─── PUBLICATIONS ─── */
-.pub-list { display:flex; flex-direction:column; gap:14px; }
-.pub-card {
-  background:var(--sand); border:1px solid var(--border);
-  border-left:3px solid var(--gold); border-radius:8px;
-  padding:20px 24px; transition:box-shadow 0.2s;
-}
-.pub-card:hover { box-shadow:var(--sh); }
-.pub-venue {
-  display:inline-block; background:var(--ink); color:var(--gold-lt);
-  font-size:10.5px; letter-spacing:0.8px; text-transform:uppercase;
-  padding:3px 9px; border-radius:4px; margin-bottom:9px;
-  font-family:'JetBrains Mono',monospace;
-}
-.pub-title { font-size:15px; font-weight:600; color:var(--ink); margin-bottom:5px; line-height:1.4; }
-.pub-authors { font-size:13px; color:var(--muted); margin-bottom:3px; }
-.pub-authors strong { color:var(--ink-mid); }
-.pub-year { font-size:11.5px; color:var(--gold); font-family:'JetBrains Mono',monospace; }
-.pub-links { margin-top:10px; display:flex; gap:8px; }
-.pub-link {
-  font-size:12px; color:var(--ink-soft); text-decoration:none;
-  border:1px solid var(--border); padding:3px 11px; border-radius:5px; transition:all 0.15s;
-}
-.pub-link:hover { background:var(--ink); color:var(--gold-lt); border-color:var(--ink); }
+/* COURSES */
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.c-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:all 0.22s;position:relative;}
+.c-card:hover{box-shadow:var(--sh);transform:translateY(-2px);}
+.c-ic{font-size:26px;margin-bottom:12px;}
+.c-code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:5px;}
+.c-name{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--ink);margin-bottom:7px;}
+.c-desc{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.c-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.c-tag{font-size:11px;color:var(--muted);background:var(--sand);padding:3px 9px;border-radius:5px;border:1px solid var(--border);}
 
-/* ─── BLOGS ─── */
-.blog-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
-.blog-card {
-  background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); overflow:hidden; transition:all 0.22s;
-}
-.blog-card:hover { box-shadow:var(--sh-lg); transform:translateY(-3px); }
-.blog-thumb {
-  height:150px;
-  background:linear-gradient(135deg,var(--ink) 0%,var(--ink-soft) 100%);
-  display:flex; align-items:center; justify-content:center; font-size:42px;
-}
-.blog-body { padding:22px; }
-.blog-tag {
-  display:inline-block; background:rgba(196,154,42,0.12); color:var(--gold);
-  font-size:10px; text-transform:uppercase; letter-spacing:0.9px;
-  padding:3px 9px; border-radius:4px; margin-bottom:10px;
-  font-family:'JetBrains Mono',monospace;
-}
-.blog-title { font-family:'Libre Baskerville',serif; font-size:18px; color:var(--ink); margin-bottom:9px; line-height:1.35; }
-.blog-exc { font-size:13.5px; color:var(--muted); line-height:1.65; margin-bottom:12px; }
-.blog-meta { font-size:12px; color:var(--muted); display:flex; gap:14px; }
-.read-more-btn {
-  margin-top:12px; display:inline-flex; align-items:center; gap:5px;
-  font-size:13px; color:var(--ink-mid); font-weight:500;
-  border:none; border-bottom:1px solid var(--gold); padding-bottom:1px;
-  cursor:pointer; background:none; font-family:'Plus Jakarta Sans',sans-serif;
-  transition:color 0.15s;
-}
-.read-more-btn:hover { color:var(--gold); }
+/* EVENTS */
+.ev-list{display:flex;flex-direction:column;gap:16px;}
+.ev-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;transition:all 0.2s;position:relative;}
+.ev-card:hover{box-shadow:var(--sh);}
+.ev-cal{background:var(--ink);border-radius:8px;padding:12px 8px;text-align:center;}
+.ev-day{font-family:'Libre Baskerville',serif;font-size:26px;color:var(--gold);line-height:1;}
+.ev-mon{font-size:10px;color:rgba(246,242,234,0.6);text-transform:uppercase;letter-spacing:0.7px;margin-top:3px;}
+.ev-badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;padding:2px 8px;border-radius:4px;margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
+.ev-badge.conference{background:rgba(13,27,42,0.07);color:var(--ink-mid);}
+.ev-badge.seminar{background:rgba(196,154,42,0.12);color:#7A6010;}
+.ev-badge.workshop{background:rgba(46,125,50,0.10);color:#2E7D32;}
+.ev-badge.talk{background:rgba(136,14,79,0.08);color:#880E4F;}
+.ev-title{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--ink);margin-bottom:5px;line-height:1.3;}
+.ev-desc{font-size:13.5px;color:var(--muted);line-height:1.65;}
+.ev-loc{font-size:12px;color:var(--muted);margin-top:6px;}
+.ev-loc strong{color:var(--ink-mid);}
 
-/* ─── COURSES ─── */
-.c-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.c-card {
-  background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); padding:24px; transition:all 0.22s;
-}
-.c-card:hover { box-shadow:var(--sh); transform:translateY(-2px); }
-.c-ic { font-size:26px; margin-bottom:12px; }
-.c-code { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold); margin-bottom:5px; }
-.c-name { font-family:'Libre Baskerville',serif; font-size:17px; color:var(--ink); margin-bottom:7px; }
-.c-desc { font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.6; }
-.c-meta { display:flex; gap:8px; flex-wrap:wrap; }
-.c-tag { font-size:11px; color:var(--muted); background:var(--sand); padding:3px 9px; border-radius:5px; border:1px solid var(--border); }
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start;}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:16px;}
+.card-sticky{background:var(--ink);border-radius:14px;padding:28px;position:sticky;top:78px;}
+.cs-photo{width:80px;height:80px;border-radius:50%;overflow:hidden;border:2px solid rgba(196,154,42,0.3);margin-bottom:14px;}
+.cs-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.cs-photo-fb{width:80px;height:80px;border-radius:50%;background:rgba(196,154,42,0.12);border:2px solid rgba(196,154,42,0.28);display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:28px;color:var(--gold);margin-bottom:14px;}
+.cs-name{font-family:'Libre Baskerville',serif;font-size:19px;color:var(--white);margin-bottom:2px;}
+.cs-role{font-size:12.5px;color:rgba(246,242,234,0.5);margin-bottom:18px;}
+.cs-row{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);gap:12px;}
+.cs-row:last-child{border-bottom:none;}
+.cs-lbl{font-size:10.5px;color:rgba(246,242,234,0.42);text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;}
+.cs-val{font-size:12.5px;color:var(--sand);font-weight:500;text-align:right;}
+.tl{margin-top:32px;}
+.tl-item{padding-left:22px;border-left:2px solid var(--border);padding-bottom:24px;position:relative;}
+.tl-item::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);position:absolute;left:-5px;top:5px;}
+.tl-yr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:3px;}
+.tl-role{font-size:15px;font-weight:600;color:var(--ink);}
+.tl-place{font-size:13px;color:var(--muted);}
 
-/* ─── EVENTS ─── */
-.ev-list { display:flex; flex-direction:column; gap:16px; }
-.ev-card {
-  background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); padding:20px;
-  display:grid; grid-template-columns:72px 1fr; gap:20px; align-items:start;
-  transition:all 0.2s;
-}
-.ev-card:hover { box-shadow:var(--sh); }
-.ev-cal { background:var(--ink); border-radius:8px; padding:12px 8px; text-align:center; }
-.ev-day { font-family:'Libre Baskerville',serif; font-size:26px; color:var(--gold); line-height:1; }
-.ev-mon { font-size:10px; color:rgba(246,242,234,0.6); text-transform:uppercase; letter-spacing:0.7px; margin-top:3px; }
-.ev-badge {
-  display:inline-block; font-size:10px; text-transform:uppercase; letter-spacing:0.8px;
-  padding:2px 8px; border-radius:4px; margin-bottom:6px; font-family:'JetBrains Mono',monospace;
-}
-.ev-badge.conference { background:rgba(13,27,42,0.07); color:var(--ink-mid); }
-.ev-badge.seminar    { background:rgba(196,154,42,0.12); color:#7A6010; }
-.ev-badge.workshop   { background:rgba(46,125,50,0.10); color:#2E7D32; }
-.ev-badge.talk       { background:rgba(136,14,79,0.08); color:#880E4F; }
-.ev-title { font-family:'Libre Baskerville',serif; font-size:17px; color:var(--ink); margin-bottom:5px; line-height:1.3; }
-.ev-desc { font-size:13.5px; color:var(--muted); line-height:1.65; }
-.ev-loc { font-size:12px; color:var(--muted); margin-top:6px; }
-.ev-loc strong { color:var(--ink-mid); }
+/* LAB / MEMBERS */
+.lab-header{background:linear-gradient(140deg,var(--ink) 0%,var(--ink-soft) 100%);padding:52px 52px 44px;}
+.lab-header h2{font-family:'Libre Baskerville',serif;font-size:38px;color:var(--white);margin-bottom:8px;}
+.lab-header p{color:rgba(246,242,234,0.68);font-size:15px;max-width:600px;}
+.scholar-group-title{font-family:'Libre Baskerville',serif;font-size:20px;color:var(--ink);margin:36px 0 8px;display:flex;align-items:center;gap:10px;}
+.scholar-group-badge{font-size:11px;font-family:'JetBrains Mono',monospace;background:var(--gold-pale);color:#7A6010;border:1px solid rgba(196,154,42,0.3);padding:3px 10px;border-radius:12px;letter-spacing:0.5px;}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px;}
+.mem-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;transition:all 0.2s;position:relative;}
+.mem-card:hover{box-shadow:var(--sh);transform:translateY(-2px);}
+.mem-av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;overflow:hidden;border:2px solid var(--border);}
+.mem-av img{width:100%;height:100%;object-fit:cover;display:block;}
+.mem-av-fb{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;margin:0 auto 12px;color:var(--white);}
+.mem-name{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.mem-role{font-size:11.5px;color:var(--muted);margin-bottom:10px;}
+.mem-links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;}
+.mem-link{font-size:10.5px;background:var(--sand);border:1px solid var(--border);color:var(--ink-mid);padding:2px 8px;border-radius:4px;text-decoration:none;transition:all 0.15s;}
+.mem-link:hover{background:var(--ink);color:var(--gold-lt);border-color:var(--ink);}
 
-/* ─── ABOUT ─── */
-.about-grid { display:grid; grid-template-columns:1fr 340px; gap:52px; align-items:start; }
-.about-text p { font-size:15px; color:var(--muted); line-height:1.85; margin-bottom:16px; }
-.card-sticky {
-  background:var(--ink); border-radius:14px; padding:28px;
-  position:sticky; top:78px;
-}
-.cs-photo {
-  width:80px; height:80px; border-radius:50%;
-  overflow:hidden; border:2px solid rgba(196,154,42,0.3);
-  margin-bottom:14px;
-}
-.cs-photo img { width:100%; height:100%; object-fit:cover; object-position:center top; }
-.cs-photo-fb {
-  width:80px; height:80px; border-radius:50%;
-  background:rgba(196,154,42,0.12); border:2px solid rgba(196,154,42,0.28);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Libre Baskerville',serif; font-size:28px; color:var(--gold);
-  margin-bottom:14px;
-}
-.cs-name { font-family:'Libre Baskerville',serif; font-size:19px; color:var(--white); margin-bottom:2px; }
-.cs-role { font-size:12.5px; color:rgba(246,242,234,0.5); margin-bottom:18px; }
-.cs-row { display:flex; justify-content:space-between; align-items:flex-start; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.06); gap:12px; }
-.cs-row:last-child { border-bottom:none; }
-.cs-lbl { font-size:10.5px; color:rgba(246,242,234,0.42); text-transform:uppercase; letter-spacing:0.6px; white-space:nowrap; }
-.cs-val { font-size:12.5px; color:var(--sand); font-weight:500; text-align:right; }
-.tl { margin-top:32px; }
-.tl-item { padding-left:22px; border-left:2px solid var(--border); padding-bottom:24px; position:relative; }
-.tl-item::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--gold); position:absolute; left:-5px; top:5px; }
-.tl-yr { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold); margin-bottom:3px; }
-.tl-role { font-size:15px; font-weight:600; color:var(--ink); }
-.tl-place { font-size:13px; color:var(--muted); }
+/* CONTACT */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.ct-item{display:flex;gap:13px;align-items:flex-start;padding:16px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;transition:box-shadow 0.2s;}
+.ct-item:hover{box-shadow:var(--sh);}
+.ct-ic{width:36px;height:36px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ct-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:3px;font-family:'JetBrains Mono',monospace;}
+.ct-val{font-size:14px;color:var(--ink);font-weight:500;}
+.ct-form{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:28px;}
+.ct-form-title{font-family:'Libre Baskerville',serif;font-size:22px;color:var(--ink);margin-bottom:4px;}
+.ct-form-sub{font-size:13.5px;color:var(--muted);margin-bottom:22px;}
 
-/* ─── LAB ─── */
-.lab-header { background:linear-gradient(140deg,var(--ink) 0%,var(--ink-soft) 100%); padding:52px 52px 44px; }
-.lab-header h2 { font-family:'Libre Baskerville',serif; font-size:38px; color:var(--white); margin-bottom:8px; }
-.lab-header p { color:rgba(246,242,234,0.68); font-size:15px; max-width:600px; }
-.mem-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-.mem-card {
-  background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); padding:20px; text-align:center; transition:all 0.2s;
-}
-.mem-card:hover { box-shadow:var(--sh); transform:translateY(-2px); }
-.mem-av {
-  width:60px; height:60px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-size:18px; font-weight:600; margin:0 auto 10px; color:var(--white);
-}
-.mem-name { font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:2px; }
-.mem-role { font-size:11.5px; color:var(--muted); }
+/* FORMS */
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:5px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:7px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;background:var(--white);color:var(--ink);transition:border-color 0.15s;resize:vertical;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,154,42,0.1);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.sub-btn{background:var(--ink);color:var(--gold);border:1px solid var(--ink);padding:10px 24px;border-radius:7px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;transition:all 0.18s;}
+.sub-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
 
-/* ─── CONTACT ─── */
-.ct-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
-.ct-item {
-  display:flex; gap:13px; align-items:flex-start;
-  padding:16px; background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); margin-bottom:12px; transition:box-shadow 0.2s;
-}
-.ct-item:hover { box-shadow:var(--sh); }
-.ct-ic { width:36px; height:36px; background:var(--ink); border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
-.ct-lbl { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.7px; margin-bottom:3px; font-family:'JetBrains Mono',monospace; }
-.ct-val { font-size:14px; color:var(--ink); font-weight:500; }
-.ct-form { background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:28px; }
-.ct-form-title { font-family:'Libre Baskerville',serif; font-size:22px; color:var(--ink); margin-bottom:4px; }
-.ct-form-sub { font-size:13.5px; color:var(--muted); margin-bottom:22px; }
+/* ADMIN PANEL */
+.admin-panel{background:linear-gradient(135deg,rgba(13,27,42,0.03),rgba(196,154,42,0.05));border:1px dashed rgba(196,154,42,0.4);border-radius:var(--r);padding:26px;margin-top:36px;display:none;}
+.admin-panel.show{display:block;animation:fadeUp 0.3s ease;}
+.ap-header{display:flex;align-items:center;gap:9px;margin-bottom:18px;}
+.ap-badge{background:var(--ink);color:var(--gold);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.ap-title{font-size:14.5px;font-weight:600;color:var(--ink);}
+.admin-add-btn{display:none;background:var(--gold-pale);border:1px solid rgba(196,154,42,0.35);color:#7A6010;padding:7px 16px;border-radius:7px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:24px;transition:all 0.15s;}
+.admin-active .admin-add-btn{display:inline-flex;align-items:center;gap:6px;}
+.admin-add-btn:hover{background:var(--gold);color:var(--ink);}
 
-/* ─── FORM ELEMENTS ─── */
-.fg { margin-bottom:14px; }
-.fg label { display:block; font-size:12.5px; font-weight:500; color:var(--ink); margin-bottom:5px; }
-.fg input, .fg textarea, .fg select {
-  width:100%; padding:9px 13px;
-  border:1px solid var(--border); border-radius:7px;
-  font-family:'Plus Jakarta Sans',sans-serif; font-size:13.5px;
-  background:var(--white); color:var(--ink); transition:border-color 0.15s; resize:vertical;
-}
-.fg input:focus, .fg textarea:focus, .fg select:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,154,42,0.1); }
-.frow { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.sub-btn {
-  background:var(--ink); color:var(--gold); border:1px solid var(--ink);
-  padding:10px 24px; border-radius:7px;
-  font-family:'Plus Jakarta Sans',sans-serif; font-size:13.5px; font-weight:500;
-  cursor:pointer; transition:all 0.18s;
-}
-.sub-btn:hover { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,0.75);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(5px);}
+.overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:14px;padding:32px;width:480px;max-width:92vw;box-shadow:0 24px 80px rgba(0,0,0,0.25);animation:fadeUp 0.25s ease;max-height:90vh;overflow-y:auto;}
+.modal h2{font-family:'Libre Baskerville',serif;font-size:24px;color:var(--ink);margin-bottom:5px;}
+.modal p{font-size:13.5px;color:var(--muted);margin-bottom:20px;}
+.modal-acts{display:flex;gap:10px;margin-top:16px;justify-content:flex-end;}
+.btn-cancel{background:none;border:1px solid var(--border);padding:9px 18px;border-radius:7px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;}
+.btn-cancel:hover{background:var(--sand);}
 
-/* ─── ADMIN PANEL ─── */
-.admin-panel {
-  background:linear-gradient(135deg,rgba(13,27,42,0.03),rgba(196,154,42,0.05));
-  border:1px dashed rgba(196,154,42,0.4);
-  border-radius:var(--r); padding:26px; margin-top:36px; display:none;
-}
-.admin-panel.show { display:block; animation:fadeUp 0.3s ease; }
-.ap-header { display:flex; align-items:center; gap:9px; margin-bottom:18px; }
-.ap-badge {
-  background:var(--ink); color:var(--gold);
-  font-size:10px; font-weight:500; letter-spacing:1px; text-transform:uppercase;
-  padding:3px 9px; border-radius:4px; font-family:'JetBrains Mono',monospace;
-}
-.ap-title { font-size:14.5px; font-weight:600; color:var(--ink); }
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:var(--sand);padding:13px 22px;border-radius:9px;font-size:13.5px;z-index:3000;border-left:3px solid var(--gold);box-shadow:var(--sh-lg);transform:translateY(80px);opacity:0;transition:all 0.3s ease;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
 
-/* ─── MODAL ─── */
-.overlay {
-  display:none; position:fixed; inset:0;
-  background:rgba(13,27,42,0.75); z-index:2000;
-  align-items:center; justify-content:center; backdrop-filter:blur(5px);
-}
-.overlay.open { display:flex; }
-.modal {
-  background:var(--white); border-radius:14px; padding:32px;
-  width:400px; max-width:90vw; box-shadow:0 24px 80px rgba(0,0,0,0.25);
-  animation:fadeUp 0.25s ease;
-}
-.modal h2 { font-family:'Libre Baskerville',serif; font-size:26px; color:var(--ink); margin-bottom:5px; }
-.modal p { font-size:13.5px; color:var(--muted); margin-bottom:20px; }
-.modal-acts { display:flex; gap:10px; margin-top:16px; justify-content:flex-end; }
-.btn-cancel { background:none; border:1px solid var(--border); padding:9px 18px; border-radius:7px; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-size:13.5px; }
-.btn-cancel:hover { background:var(--sand); }
+/* BLOG POST VIEW */
+.post-view{display:none;padding:64px 52px 48px;max-width:740px;margin:0 auto;}
+.post-view.open{display:block;animation:fadeUp 0.3s ease;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;background:none;border:none;padding:0;margin-bottom:24px;font-family:'Plus Jakarta Sans',sans-serif;transition:color 0.15s;}
+.back-btn:hover{color:var(--ink);}
 
-/* ─── TOAST ─── */
-.toast {
-  position:fixed; bottom:24px; right:24px;
-  background:var(--ink); color:var(--sand);
-  padding:13px 22px; border-radius:9px; font-size:13.5px; z-index:3000;
-  border-left:3px solid var(--gold); box-shadow:var(--sh-lg);
-  transform:translateY(80px); opacity:0; transition:all 0.3s ease; pointer-events:none;
-}
-.toast.show { transform:translateY(0); opacity:1; }
+/* AWARDS */
+.award-row{display:flex;gap:14px;align-items:flex-start;padding:18px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;transition:box-shadow 0.2s;position:relative;}
+.award-row:hover{box-shadow:var(--sh);}
+.award-ic{font-size:24px;flex-shrink:0;}
+.award-text{font-size:14px;color:var(--ink);line-height:1.5;}
+.award-text strong{color:var(--ink-mid);display:block;margin-bottom:3px;}
 
-/* ─── BLOG POST VIEW ─── */
-.post-view { display:none; padding:64px 52px 48px; max-width:740px; margin:0 auto; }
-.post-view.open { display:block; animation:fadeUp 0.3s ease; }
-.back-btn {
-  display:inline-flex; align-items:center; gap:6px;
-  font-size:13px; color:var(--muted); cursor:pointer;
-  background:none; border:none; padding:0; margin-bottom:24px;
-  font-family:'Plus Jakarta Sans',sans-serif; transition:color 0.15s;
-}
-.back-btn:hover { color:var(--ink); }
+/* FOOTER */
+footer{background:var(--ink);color:rgba(246,242,234,0.5);text-align:center;padding:24px 52px;font-size:12.5px;border-top:1px solid rgba(196,154,42,0.1);}
+footer strong{color:var(--gold);}
 
-/* ─── AWARDS ─── */
-.award-row {
-  display:flex; gap:14px; align-items:flex-start;
-  padding:18px; background:var(--white); border:1px solid var(--border);
-  border-radius:var(--r); margin-bottom:12px; transition:box-shadow 0.2s;
-}
-.award-row:hover { box-shadow:var(--sh); }
-.award-ic { font-size:24px; flex-shrink:0; }
-.award-text { font-size:14px; color:var(--ink); line-height:1.5; }
-.award-text strong { color:var(--ink-mid); display:block; margin-bottom:3px; }
-
-/* ─── FOOTER ─── */
-footer {
-  background:var(--ink); color:rgba(246,242,234,0.5);
-  text-align:center; padding:24px 52px;
-  font-size:12.5px; border-top:1px solid rgba(196,154,42,0.1);
-}
-footer strong { color:var(--gold); }
+/* CONFIRM MODAL */
+.confirm-modal{background:var(--white);border-radius:14px;padding:28px;width:360px;max-width:92vw;box-shadow:0 24px 80px rgba(0,0,0,0.25);}
+.confirm-modal h3{font-family:'Libre Baskerville',serif;font-size:20px;color:var(--ink);margin-bottom:8px;}
+.confirm-modal p{font-size:13.5px;color:var(--muted);margin-bottom:20px;}
+.btn-danger{background:var(--danger);color:var(--white);border:none;padding:9px 20px;border-radius:7px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;}
+.btn-danger:hover{background:#c62828;}
 
 @media(max-width:920px){
-  nav { padding:0 16px; }
-  .nav-links { display:none; }
-  .hero { grid-template-columns:1fr; }
-  .hero-photo-panel { display:none; }
-  .hero-text { padding:44px 24px; }
-  .hero h1 { font-size:40px; }
-  .sec { padding:44px 22px; }
-  .r-grid,.c-grid { grid-template-columns:1fr; }
-  .blog-grid { grid-template-columns:1fr; }
-  .ct-grid { grid-template-columns:1fr; }
-  .about-grid { grid-template-columns:1fr; }
-  .mem-grid { grid-template-columns:repeat(2,1fr); }
-  .frow { grid-template-columns:1fr; }
-  .lab-header { padding:40px 22px; }
+  nav{padding:0 16px;}.nav-links{display:none;}
+  .hero{grid-template-columns:1fr;}.hero-photo-panel{display:none;}
+  .hero-text{padding:44px 24px;}.hero h1{font-size:40px;}
+  .sec{padding:44px 22px;}
+  .r-grid,.c-grid{grid-template-columns:1fr;}
+  .blog-grid{grid-template-columns:1fr;}
+  .ct-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .mem-grid{grid-template-columns:repeat(2,1fr);}
+  .frow{grid-template-columns:1fr;}
+  .lab-header{padding:40px 22px;}
 }
 </style>
 </head>
@@ -536,70 +294,38 @@ footer strong { color:var(--gold); }
   <button class="admin-btn" id="adminBtn" onclick="openAdminModal()">⚙ Admin</button>
 </nav>
 
-<!-- ═══════════════════════════ HOME ═══════════════════════════ -->
+<!-- ═══════ HOME ═══════ -->
 <div id="page-home" class="page active">
   <div class="hero">
     <div class="hero-text">
       <div class="hero-eyebrow">📍 Shiv Nadar Institution of Eminence · Delhi-NCR</div>
       <h1>Rajeev Kumar<br><span class="name-last">Singh</span></h1>
       <div class="hero-subtitle">PhD · Computer Science &amp; Technology · JNU, 2016</div>
-
       <div class="hero-roles">
-        <div class="role-pill">
-          <span class="role-pill-dot"></span>
-          <span class="role-pill-text">Professor — Department of Computer Science &amp; Engineering</span>
-        </div>
-        <div class="role-pill">
-          <span class="role-pill-dot"></span>
-          <span class="role-pill-text">Dean — Office of International Programs</span>
-        </div>
-        <div class="role-pill">
-          <span class="role-pill-dot"></span>
-          <span class="role-pill-text">School of Engineering, SNU Delhi-NCR</span>
-        </div>
+        <div class="role-pill"><span class="role-pill-dot"></span><span class="role-pill-text">Professor — Department of Computer Science &amp; Engineering</span></div>
+        <div class="role-pill"><span class="role-pill-dot"></span><span class="role-pill-text">Dean — Office of International Programs</span></div>
+        <div class="role-pill"><span class="role-pill-dot"></span><span class="role-pill-text">School of Engineering, SNU Delhi-NCR</span></div>
       </div>
-
-      <p class="hero-bio">
-        Researcher in Communication Engineering, Mathematical Modeling, Data Science and Computational Finance.
-        Pioneer in free-space optical (FSO) communication analysis and deep learning–based medical diagnostics.
-        Passionate educator and university administrator driving global academic excellence at SNU.
-      </p>
-
+      <p class="hero-bio">Researcher in Communication Engineering, Mathematical Modeling, Data Science, AI in Drug Discovery and Computational Finance. Pioneer in FSO communication analysis, deep learning–based medical diagnostics, and explainable AI.</p>
       <div class="hero-actions">
         <button class="btn-primary" onclick="showPage('publications',document.querySelectorAll('.nav-links a')[3])">View Publications</button>
         <button class="btn-outline-lt" onclick="showPage('contact',document.querySelectorAll('.nav-links a')[7])">Get in Touch</button>
       </div>
-
       <div class="hero-stats">
-        <div>
-          <span class="hstat-num">10+</span>
-          <div class="hstat-lbl">Publications</div>
-        </div>
-        <div>
-          <span class="hstat-num">12+</span>
-          <div class="hstat-lbl">Years at SNU</div>
-        </div>
-        <div>
-          <span class="hstat-num">2</span>
-          <div class="hstat-lbl">Awards</div>
-        </div>
-        <div>
-          <span class="hstat-num">2016</span>
-          <div class="hstat-lbl">Ph.D. Year</div>
-        </div>
+        <div><span class="hstat-num">20+</span><div class="hstat-lbl">Publications</div></div>
+        <div><span class="hstat-num">490+</span><div class="hstat-lbl">Citations</div></div>
+        <div><span class="hstat-num">12+</span><div class="hstat-lbl">Years at SNU</div></div>
+        <div><span class="hstat-num">2</span><div class="hstat-lbl">Awards</div></div>
       </div>
     </div>
-
     <div class="hero-photo-panel">
-      <div class="photo-frame" id="heroPhotoFrame">
-        <img src="https://snu.edu.in/site/assets/files/4842/rajeev_kumar_singh.1600x0.webp"
-             alt="Prof. Rajeev Kumar Singh"
-             onerror="this.parentElement.innerHTML='<div class=\'photo-fallback\'>RKS</div>'">
+      <div class="photo-frame">
+        <img src="https://snu.edu.in/site/assets/files/4842/rajeev_kumar_singh.1600x0.webp" alt="Prof. Rajeev Kumar Singh" onerror="this.parentElement.innerHTML='<div class=\'photo-fallback\'>RKS</div>'">
       </div>
       <div class="info-chips">
         <div class="info-chip"><span class="info-chip-ic">📧</span> rajeev.singh@snu.edu.in</div>
         <div class="info-chip"><span class="info-chip-ic">🏛</span> School of Engineering, SNU</div>
-        <div class="info-chip"><span class="info-chip-ic">🎓</span> Ph.D. JNU, 2016 · M.Tech. JNU, 2003</div>
+        <div class="info-chip"><span class="info-chip-ic">🎓</span> Ph.D. JNU 2016 · M.Tech. JNU 2003</div>
       </div>
       <div class="links-row">
         <a class="ext-link" href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" target="_blank">Scholar</a>
@@ -609,152 +335,59 @@ footer strong { color:var(--gold); }
     </div>
   </div>
 
-  <!-- Research areas -->
   <div class="sec">
     <div class="sec-title">Research Interests</div>
     <div class="gold-bar"></div>
-    <p class="sec-sub">Spanning communication systems, data science, mathematical modeling, and computational finance</p>
+    <p class="sec-sub">Spanning communication systems, data science, medical AI, drug discovery and computational finance</p>
     <div class="r-grid">
-      <div class="r-card">
-        <div class="r-ic">📡</div>
-        <div class="r-t">Communication Engineering</div>
-        <div class="r-d">Free-space optical (FSO) communication, BER analysis, channel capacity, and atmospheric fading models (K, α-µ, Gamma-Gamma).</div>
-      </div>
-      <div class="r-card">
-        <div class="r-ic">📐</div>
-        <div class="r-t">Mathematical Modeling</div>
-        <div class="r-d">Closed-form analytical derivations, probability distributions, and QoS parameter analysis for wireless systems.</div>
-      </div>
-      <div class="r-card">
-        <div class="r-ic">📊</div>
-        <div class="r-t">Data Science</div>
-        <div class="r-d">Deep learning for medical image analysis, explainable AI (XAI), and NLP-based summarization with uncertainty estimation.</div>
-      </div>
-      <div class="r-card">
-        <div class="r-ic">💹</div>
-        <div class="r-t">Computational Finance</div>
-        <div class="r-d">Quantitative modeling, risk analysis, and algorithmic approaches applied to financial data science problems.</div>
-      </div>
-      <div class="r-card">
-        <div class="r-ic">🩻</div>
-        <div class="r-t">Medical Imaging AI</div>
-        <div class="r-d">CNN-based diagnosis of skin lesions (SkiNet), diabetic macular edema (DMENet), COVID-19 (COVIDScreen), and cervical cancer (CervixNet).</div>
-      </div>
-      <div class="r-card">
-        <div class="r-ic">📰</div>
-        <div class="r-t">NLP &amp; Text Summarization</div>
-        <div class="r-d">Deep learning pipelines for automatic news article summarization and headline generation (SHEG framework).</div>
-      </div>
+      <div class="r-card"><div class="r-ic">📡</div><div class="r-t">Communication Engineering</div><div class="r-d">Free-space optical (FSO) communication, BER analysis, and atmospheric fading models (K, α-µ, Gamma-Gamma).</div></div>
+      <div class="r-card"><div class="r-ic">📐</div><div class="r-t">Mathematical Modeling</div><div class="r-d">Closed-form analytical derivations, probability distributions, and QoS parameter analysis for wireless systems.</div></div>
+      <div class="r-card"><div class="r-ic">📊</div><div class="r-t">Data Science</div><div class="r-d">Deep learning for medical imaging, explainable AI (XAI), and NLP-based summarization with uncertainty estimation.</div></div>
+      <div class="r-card"><div class="r-ic">💊</div><div class="r-t">AI in Drug Discovery</div><div class="r-d">Explainable ML for ligand binding affinity, protein-protein interaction prediction, and pan-coronavirus drug discovery.</div></div>
+      <div class="r-card"><div class="r-ic">🩻</div><div class="r-t">Medical Imaging AI</div><div class="r-d">CNN-based diagnosis — SkiNet (skin), DMENet (macular edema), COVIDScreen, CervixNet, Alzheimer's via DWI.</div></div>
+      <div class="r-card"><div class="r-ic">💹</div><div class="r-t">Computational Finance</div><div class="r-d">Quantitative modeling, risk analysis, and algorithmic approaches applied to financial data science problems.</div></div>
     </div>
   </div>
 
-  <!-- Awards -->
   <div class="sec sec-w">
     <div class="sec-title">Awards &amp; Recognition</div>
     <div class="gold-bar"></div>
-    <div class="award-row">
-      <div class="award-ic">🏆</div>
-      <div class="award-text">
-        <strong>Excellence Award — Shiv Nadar University, 2014</strong>
-        Awarded for outstanding contributions to teaching and research excellence at Shiv Nadar University.
-      </div>
-    </div>
-    <div class="award-row">
-      <div class="award-ic">🌟</div>
-      <div class="award-text">
-        <strong>Best Faculty Award — Cognizant Technology Solutions, 2016–17</strong>
-        Recognized by Cognizant for exemplary faculty performance and industry engagement.
-      </div>
-    </div>
+    <div class="award-row"><div class="award-ic">🏆</div><div class="award-text"><strong>Excellence Award — Shiv Nadar University, 2014</strong>Awarded for outstanding contributions to teaching and research excellence at SNU.</div></div>
+    <div class="award-row"><div class="award-ic">🌟</div><div class="award-text"><strong>Best Faculty Award — Cognizant Technology Solutions, 2016–17</strong>Recognized by Cognizant for exemplary faculty performance and industry engagement.</div></div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+<!-- ═══════ ABOUT ═══════ -->
 <div id="page-about" class="page">
   <div class="sec">
-    <div class="sec-title">About</div>
-    <div class="gold-bar"></div>
+    <div class="sec-title">About</div><div class="gold-bar"></div>
     <div class="about-grid">
       <div class="about-text">
-        <p>Prof. Rajeev Kumar Singh is a Professor in the Department of Computer Science &amp; Engineering and the Dean of International Programs at Shiv Nadar Institution of Eminence (SNU), Delhi-NCR — one of India's premier multidisciplinary research universities.</p>
-        <p>His research interests span Communication Engineering, Mathematical Modeling, Data Science, and Computational Finance. In communication engineering, he is best known for deriving exact closed-form BER (Bit Error Rate) expressions for free-space optical (FSO) links under various atmospheric turbulence distributions, including the K distribution, α-µ model, and Gamma-Gamma PDF, enabling reliable system-level link analysis.</p>
-        <p>In data science and AI, he has led the development of multiple deep learning frameworks for medical diagnosis: SkiNet for skin lesion classification with uncertainty estimation and explainability; DMENet for diabetic macular edema detection using hierarchical CNN ensembles; COVIDScreen for differential COVID-19 diagnosis from chest X-rays; and CervixNet for cervical cancer detection — all published in high-impact journals such as PLOS ONE, Neural Computing &amp; Applications, and IEEE.</p>
-        <p>As Dean of International Programs, Prof. Singh leads SNU's global academic partnerships, student exchange initiatives, and international faculty collaborations, shaping the university's worldwide academic footprint.</p>
-        <p>He holds a Ph.D. and M.Tech. in Computer Science &amp; Technology from Jawaharlal Nehru University (JNU), and a Bachelor's in Information Science from Delhi University. He has been with SNU since its founding years, serving in progressively senior academic and administrative roles.</p>
-
+        <p>Prof. Rajeev Kumar Singh is a Professor in the Department of Computer Science &amp; Engineering and the Dean of International Programs at Shiv Nadar Institution of Eminence (SNU), Delhi-NCR.</p>
+        <p>His research spans Communication Engineering, Mathematical Modeling, Data Science, AI in Drug Discovery and Computational Finance. In communication engineering he is best known for deriving exact closed-form BER expressions for free-space optical links under K, α-µ, and Gamma-Gamma turbulence distributions.</p>
+        <p>In medical AI he has led SkiNet (skin lesion, PLOS ONE 2022), DMENet (macular edema, PLOS ONE 2020), COVIDScreen (COVID-19 X-ray, NCA 2021), CervixNet (cervical cancer, IEEE 2019), and diffusion MRI frameworks for Alzheimer's and FTD diagnosis.</p>
+        <p>His newer research thrust in <strong>AI in Drug Discovery</strong> includes the Explainable Active Learning Framework for ligand binding affinity prediction (Digital Discovery 2026), a pan-coronavirus blind drug challenge (JCIM 2026), and protein-protein binding affinity prediction via fine-tuned protein language models (bioRxiv 2026).</p>
+        <p>As Dean of International Programs he drives SNU's global academic partnerships, student exchanges, and international faculty collaborations.</p>
         <div class="tl" style="margin-top:36px;">
-          <div style="font-family:'Libre Baskerville',serif;font-size:22px;color:var(--ink);margin-bottom:6px;">Work Experience</div>
-          <div class="gold-bar"></div>
-          <div class="tl-item">
-            <div class="tl-yr">2016 – Present</div>
-            <div class="tl-role">Professor &amp; Dean (International Programs)</div>
-            <div class="tl-place">Shiv Nadar University, Delhi-NCR</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2013 – 2016</div>
-            <div class="tl-role">Assistant Professor &amp; Assistant Dean</div>
-            <div class="tl-place">Shiv Nadar University, Delhi-NCR</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2008 – 2012</div>
-            <div class="tl-role">Assistant Professor &amp; UG Advisor</div>
-            <div class="tl-place">Shiv Nadar University, Delhi-NCR</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2007 – 2008</div>
-            <div class="tl-role">Assistant Professor</div>
-            <div class="tl-place">Galgotias College of Engineering &amp; Technology, Greater Noida</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2006 – 2007</div>
-            <div class="tl-role">Assistant Professor</div>
-            <div class="tl-place">IMS Engineering College, Ghaziabad</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2005 – 2006</div>
-            <div class="tl-role">Business Development Manager</div>
-            <div class="tl-place">CL Educate, Delhi</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2004 – 2005</div>
-            <div class="tl-role">Operations Manager</div>
-            <div class="tl-place">MeritNation.com, Delhi</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2002 – 2004</div>
-            <div class="tl-role">Operations Manager</div>
-            <div class="tl-place">IMS Learning Resources Pvt Ltd, Delhi</div>
-          </div>
+          <div style="font-family:'Libre Baskerville',serif;font-size:22px;color:var(--ink);margin-bottom:6px;">Work Experience</div><div class="gold-bar"></div>
+          <div class="tl-item"><div class="tl-yr">2016 – Present</div><div class="tl-role">Professor &amp; Dean (International Programs)</div><div class="tl-place">Shiv Nadar University, Delhi-NCR</div></div>
+          <div class="tl-item"><div class="tl-yr">2013 – 2016</div><div class="tl-role">Assistant Professor &amp; Assistant Dean</div><div class="tl-place">Shiv Nadar University, Delhi-NCR</div></div>
+          <div class="tl-item"><div class="tl-yr">2008 – 2012</div><div class="tl-role">Assistant Professor &amp; UG Advisor</div><div class="tl-place">Shiv Nadar University, Delhi-NCR</div></div>
+          <div class="tl-item"><div class="tl-yr">2007 – 2008</div><div class="tl-role">Assistant Professor</div><div class="tl-place">Galgotias College of Engineering &amp; Technology, Greater Noida</div></div>
+          <div class="tl-item"><div class="tl-yr">2006 – 2007</div><div class="tl-role">Assistant Professor</div><div class="tl-place">IMS Engineering College, Ghaziabad</div></div>
+          <div class="tl-item"><div class="tl-yr">2004 – 2006</div><div class="tl-role">Operations / Business Development</div><div class="tl-place">CL Educate &amp; MeritNation, Delhi</div></div>
+          <div class="tl-item"><div class="tl-yr">2002 – 2004</div><div class="tl-role">Operations Manager</div><div class="tl-place">IMS Learning Resources Pvt Ltd, Delhi</div></div>
         </div>
-
         <div class="tl" style="margin-top:36px;">
-          <div style="font-family:'Libre Baskerville',serif;font-size:22px;color:var(--ink);margin-bottom:6px;">Education</div>
-          <div class="gold-bar"></div>
-          <div class="tl-item">
-            <div class="tl-yr">2016</div>
-            <div class="tl-role">Ph.D., Computer Science &amp; Technology</div>
-            <div class="tl-place">Jawaharlal Nehru University (JNU), New Delhi</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2003</div>
-            <div class="tl-role">M.Tech., Computer Science &amp; Technology</div>
-            <div class="tl-place">Jawaharlal Nehru University (JNU), New Delhi</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-yr">2000</div>
-            <div class="tl-role">Bachelor of Information Science</div>
-            <div class="tl-place">Delhi University, New Delhi</div>
-          </div>
+          <div style="font-family:'Libre Baskerville',serif;font-size:22px;color:var(--ink);margin-bottom:6px;">Education</div><div class="gold-bar"></div>
+          <div class="tl-item"><div class="tl-yr">2016</div><div class="tl-role">Ph.D., Computer Science &amp; Technology</div><div class="tl-place">Jawaharlal Nehru University (JNU), New Delhi</div></div>
+          <div class="tl-item"><div class="tl-yr">2003</div><div class="tl-role">M.Tech., Computer Science &amp; Technology</div><div class="tl-place">Jawaharlal Nehru University (JNU), New Delhi</div></div>
+          <div class="tl-item"><div class="tl-yr">2000</div><div class="tl-role">Bachelor of Information Science</div><div class="tl-place">Delhi University, New Delhi</div></div>
         </div>
       </div>
-
       <div>
         <div class="card-sticky">
-          <div class="cs-photo" id="aboutPhoto">
-            <img src="https://snu.edu.in/site/assets/files/4842/rajeev_kumar_singh.1600x0.webp"
-                 alt="Prof. Rajeev Kumar Singh"
-                 onerror="this.parentElement.outerHTML='<div class=\'cs-photo-fb\'>RKS</div>'">
-          </div>
+          <div class="cs-photo"><img src="https://snu.edu.in/site/assets/files/4842/rajeev_kumar_singh.1600x0.webp" alt="Prof. RKS" onerror="this.parentElement.outerHTML='<div class=\'cs-photo-fb\'>RKS</div>'"></div>
           <div class="cs-name">Prof. Rajeev Kumar Singh</div>
           <div class="cs-role">Professor &amp; Dean · Shiv Nadar University</div>
           <div class="cs-row"><span class="cs-lbl">Position</span><span class="cs-val">Professor, CSE</span></div>
@@ -762,9 +395,8 @@ footer strong { color:var(--gold); }
           <div class="cs-row"><span class="cs-lbl">Institution</span><span class="cs-val">SNU, Delhi-NCR</span></div>
           <div class="cs-row"><span class="cs-lbl">Ph.D.</span><span class="cs-val">JNU, 2016</span></div>
           <div class="cs-row"><span class="cs-lbl">M.Tech.</span><span class="cs-val">JNU, 2003</span></div>
-          <div class="cs-row"><span class="cs-lbl">B.Sc.</span><span class="cs-val">Delhi University, 2000</span></div>
-          <div class="cs-row"><span class="cs-lbl">At SNU Since</span><span class="cs-val">2008</span></div>
-          <div class="cs-row"><span class="cs-lbl">Awards</span><span class="cs-val">2 (SNU + Cognizant)</span></div>
+          <div class="cs-row"><span class="cs-lbl">Publications</span><span class="cs-val">20+</span></div>
+          <div class="cs-row"><span class="cs-lbl">Citations</span><span class="cs-val">490+</span></div>
           <div style="margin-top:18px;display:flex;flex-direction:column;gap:7px;">
             <a class="ext-link" href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" target="_blank">Google Scholar</a>
             <a class="ext-link" href="https://snu.edu.in/faculty/rajeev-kumar-singh/" target="_blank">SNU Faculty Page</a>
@@ -776,370 +408,398 @@ footer strong { color:var(--gold); }
   </div>
 </div>
 
-<!-- ═══════════════════════════ LAB ═══════════════════════════ -->
+<!-- ═══════ RESEARCH LAB ═══════ -->
 <div id="page-lab" class="page">
   <div class="lab-header">
     <div class="hero-eyebrow" style="margin-bottom:18px;">Research Lab · SNU CSE</div>
     <h2>Data Science &amp; Communication Systems Lab</h2>
-    <p>An interdisciplinary group at Shiv Nadar University working on deep learning for medical imaging, free-space optical communication analysis, NLP-driven summarization, and computational finance.</p>
+    <p>An interdisciplinary group at SNU working on deep learning for medical imaging, FSO communication, AI in drug discovery, NLP-driven summarization, and computational finance.</p>
   </div>
   <div class="sec">
-    <div class="sec-title">Research Focus</div>
-    <div class="gold-bar"></div>
-    <div class="r-grid" style="margin-bottom:52px;">
-      <div class="r-card"><div class="r-ic">🛰</div><div class="r-t">FSO Communication</div><div class="r-d">Analytical BER modeling and QoS analysis in free-space optical links under K, α-µ, and Gamma-Gamma fading distributions.</div></div>
-      <div class="r-card"><div class="r-ic">🩻</div><div class="r-t">Medical Deep Learning</div><div class="r-d">CNN and ensemble architectures (SkiNet, DMENet, COVIDScreen, CervixNet) for clinical diagnostic imaging tasks.</div></div>
-      <div class="r-card"><div class="r-ic">📰</div><div class="r-t">NLP &amp; Summarization</div><div class="r-d">SHEG framework — deep learning for automatic news article summarization and headline generation.</div></div>
+    <div class="sec-title">Research Focus Areas</div><div class="gold-bar"></div>
+    <div class="r-grid" style="margin-bottom:52px;" id="labFocusGrid">
+      <div class="r-card" id="focus-fso"><div class="r-ic">🛰</div><div class="r-t">FSO Communication</div><div class="r-d">Analytical BER modeling and QoS analysis in free-space optical links under K, α-µ, and Gamma-Gamma fading distributions.</div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('focus-fso')">🗑 Remove</button></div></div>
+      <div class="r-card" id="focus-med"><div class="r-ic">🩻</div><div class="r-t">Medical Deep Learning</div><div class="r-d">CNN and ensemble architectures (SkiNet, DMENet, COVIDScreen, CervixNet) for clinical diagnostic imaging tasks.</div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('focus-med')">🗑 Remove</button></div></div>
+      <div class="r-card" id="focus-drug"><div class="r-ic">💊</div><div class="r-t">AI in Drug Discovery</div><div class="r-d">Explainable active learning for ligand binding affinity, protein-language model fine-tuning, and pan-coronavirus drug challenge contributions.</div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('focus-drug')">🗑 Remove</button></div></div>
+      <div class="r-card" id="focus-nlp"><div class="r-ic">📰</div><div class="r-t">NLP &amp; Summarization</div><div class="r-d">SHEG framework — deep learning for automatic news article summarization and headline generation.</div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('focus-nlp')">🗑 Remove</button></div></div>
+      <div class="r-card" id="focus-dmri"><div class="r-ic">🧠</div><div class="r-t">Diffusion MRI &amp; Neuroimaging</div><div class="r-d">SwinDTI and transformer-based sparse DWI estimation for early Alzheimer's and FTD diagnosis.</div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('focus-dmri')">🗑 Remove</button></div></div>
+      <div class="r-card" id="focus-net"><div class="r-ic">📶</div><div class="r-t">5G &amp; Network Optimization</div><div class="r-d">Conditional handover evaluation for 5G networks with dynamic obstacles and mobility modeling.</div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('focus-net')">🗑 Remove</button></div></div>
     </div>
 
-    <div class="sec-title" style="font-size:24px;margin-bottom:6px;">Research Collaborators &amp; Students</div>
-    <div class="gold-bar"></div>
-    <div class="mem-grid">
-      <div class="mem-card"><div class="mem-av" style="background:#0D1B2A;">RG</div><div class="mem-name">Rohan Gorantla</div><div class="mem-role">Research Collaborator</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#7A6010;">RP</div><div class="mem-name">Rohan Pandey</div><div class="mem-role">Research Scholar</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#2E7D32;">SK</div><div class="mem-name">Santosh Kumar</div><div class="mem-role">Research Collaborator</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#4A148C;">MJ</div><div class="mem-name">Mayank Jain</div><div class="mem-role">Research Scholar</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#006064;">TK</div><div class="mem-name">Tarun Kumar</div><div class="mem-role">Research Scholar</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#880E4F;">RNB</div><div class="mem-name">Rishie Nandhan Babu</div><div class="mem-role">Research Scholar</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#1A3F79;">SGA</div><div class="mem-name">Sai Giridhar Allada</div><div class="mem-role">Research Scholar</div></div>
-      <div class="mem-card"><div class="mem-av" style="background:#4E342E;">PN</div><div class="mem-name">Pratap Narra</div><div class="mem-role">Research Collaborator</div></div>
+    <!-- Admin: add focus area -->
+    <button class="admin-add-btn" onclick="showModal('addFocusModal')">+ Add Focus Area</button>
+
+    <!-- FULL-TIME PhD SCHOLARS -->
+    <div class="scholar-group-title">Full-Time PhD Scholars <span class="scholar-group-badge">Full Time</span></div>
+    <div class="mem-grid" id="fullTimeGrid">
+      <!-- Satya Pratik Srivastava -->
+      <div class="mem-card" id="mem-satya">
+        <div class="mem-av"><img src="https://media.licdn.com/dms/image/v2/D5603AQHn2Xyv_y9sjw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1713611960412?e=2147483647&v=beta&t=UmRUZbDmy3b7YILMUZ2_DOQGa0oicUQCq-WpKmPvd6g" alt="Satya Pratik Srivastava" onerror="this.parentElement.outerHTML='<div class=\'mem-av-fb\' style=\'background:#4A148C;\'>SS</div>'"></div>
+        <div class="mem-name">Satya Pratik Srivastava</div>
+        <div class="mem-role">Full-Time PhD Scholar</div>
+        <div class="mem-links">
+          <a class="mem-link" href="https://scholar.google.com/citations?user=zF7Em9oAAAAJ&hl=en" target="_blank">Scholar</a>
+          <a class="mem-link" href="https://in.linkedin.com/in/satya-pratik-srivastava" target="_blank">LinkedIn</a>
+        </div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-satya')">🗑 Remove</button></div>
+      </div>
+      <!-- Harshit Singh -->
+      <div class="mem-card" id="mem-harshit">
+        <div class="mem-av"><img src="https://media.licdn.com/dms/image/v2/D5603AQGw8eeo9Y_lFQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1723878597450?e=2147483647&v=beta&t=rpUCa6Q7CSFwGgOjhk6gA5pEqwLa4INgVyBCxfhJgoY" alt="Harshit Singh" onerror="this.parentElement.outerHTML='<div class=\'mem-av-fb\' style=\'background:#1A3F79;\'>HS</div>'"></div>
+        <div class="mem-name">Harshit Singh</div>
+        <div class="mem-role">Full-Time PhD Scholar</div>
+        <div class="mem-links">
+          <a class="mem-link" href="https://scholar.google.com/citations?user=ZiLpx78AAAAJ&hl=en" target="_blank">Scholar</a>
+          <a class="mem-link" href="https://in.linkedin.com/in/harshitsinghrmlau" target="_blank">LinkedIn</a>
+        </div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-harshit')">🗑 Remove</button></div>
+      </div>
     </div>
+
+    <!-- Admin: add full-time -->
+    <button class="admin-add-btn" onclick="currentMemberTarget='fullTimeGrid';currentMemberRole='Full-Time PhD Scholar';showModal('addMemberModal')">+ Add Full-Time Scholar</button>
+
+    <!-- PART-TIME PhD SCHOLARS -->
+    <div class="scholar-group-title" style="margin-top:40px;">Part-Time PhD Scholars <span class="scholar-group-badge" style="background:#e8f5e9;color:#2E7D32;border-color:rgba(46,125,50,0.3);">Part Time</span></div>
+    <div class="mem-grid" id="partTimeGrid">
+      <div class="mem-card" id="mem-sharath">
+        <div class="mem-av-fb" style="background:#006064;">CSK</div>
+        <div class="mem-name">Chundru Sharath Krishna</div>
+        <div class="mem-role">Part-Time PhD Scholar</div>
+        <div class="mem-links"></div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-sharath')">🗑 Remove</button></div>
+      </div>
+      <div class="mem-card" id="mem-rohit">
+        <div class="mem-av-fb" style="background:#880E4F;">RH</div>
+        <div class="mem-name">Rohit Handa</div>
+        <div class="mem-role">Part-Time PhD Scholar</div>
+        <div class="mem-links"></div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-rohit')">🗑 Remove</button></div>
+      </div>
+      <div class="mem-card" id="mem-ayush">
+        <div class="mem-av-fb" style="background:#E65100;">AT</div>
+        <div class="mem-name">Ayush Thakur</div>
+        <div class="mem-role">Part-Time PhD Scholar</div>
+        <div class="mem-links"></div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-ayush')">🗑 Remove</button></div>
+      </div>
+    </div>
+
+    <!-- Admin: add part-time -->
+    <button class="admin-add-btn" onclick="currentMemberTarget='partTimeGrid';currentMemberRole='Part-Time PhD Scholar';showModal('addMemberModal')">+ Add Part-Time Scholar</button>
+
+    <!-- COLLABORATORS -->
+    <div class="scholar-group-title" style="margin-top:40px;">Research Collaborators <span class="scholar-group-badge" style="background:#e3f2fd;color:#1565C0;border-color:rgba(21,101,192,0.3);">Collaborator</span></div>
+    <div class="mem-grid" id="collabGrid">
+      <div class="mem-card" id="mem-rohan">
+        <div class="mem-av"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLFTqBEtjol1_ELl78hSSIWIqoNeCLz732JQ&s" alt="Rohan Gorantla" onerror="this.parentElement.outerHTML='<div class=\'mem-av-fb\' style=\'background:#0D1B2A;\'>RG</div>'"></div>
+        <div class="mem-name">Rohan Gorantla</div>
+        <div class="mem-role">Research Collaborator</div>
+        <div class="mem-links">
+          <a class="mem-link" href="https://scholar.google.com/citations?user=1FzTrKoAAAAJ&hl=en" target="_blank">Scholar</a>
+          <a class="mem-link" href="https://ch.linkedin.com/in/rohangorantla" target="_blank">LinkedIn</a>
+        </div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-rohan')">🗑 Remove</button></div>
+      </div>
+      <div class="mem-card" id="mem-santosh">
+        <div class="mem-av-fb" style="background:#2E7D32;">SK</div>
+        <div class="mem-name">Santosh Kumar</div>
+        <div class="mem-role">Research Collaborator</div>
+        <div class="mem-links"></div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-santosh')">🗑 Remove</button></div>
+      </div>
+      <div class="mem-card" id="mem-sonia">
+        <div class="mem-av-fb" style="background:#4E342E;">SK2</div>
+        <div class="mem-name">Sonia Khetarpaul</div>
+        <div class="mem-role">Research Collaborator</div>
+        <div class="mem-links"></div>
+        <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('mem-sonia')">🗑 Remove</button></div>
+      </div>
+    </div>
+    <button class="admin-add-btn" onclick="currentMemberTarget='collabGrid';currentMemberRole='Research Collaborator';showModal('addMemberModal')">+ Add Collaborator</button>
   </div>
 </div>
 
-<!-- ═══════════════════════════ PUBLICATIONS ═══════════════════════════ -->
+<!-- ═══════ PUBLICATIONS ═══════ -->
 <div id="page-publications" class="page">
   <div class="sec">
-    <div class="sec-title">Publications</div>
-    <div class="gold-bar"></div>
-    <p class="sec-sub">Journal articles and conference papers — sourced from SNU faculty profile</p>
+    <div class="sec-title">Publications</div><div class="gold-bar"></div>
+    <p class="sec-sub">Sorted by citations · 20 peer-reviewed papers in journals and conferences</p>
+    <button class="admin-add-btn" onclick="showModal('addPubModal')">+ Add Publication</button>
     <div class="pub-list" id="pubList">
 
-      <div class="pub-card">
-        <div class="pub-venue">PLOS ONE · 2022</div>
-        <div class="pub-title">SkiNet: A Deep Learning Framework for Skin Lesion Diagnosis with Uncertainty Estimation and Explainability</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong>, Rohan Gorantla, Sai Giridhar Rao Allada, Pratap Narra</div>
-        <div class="pub-year">PLOS ONE, Volume 17 · 2022</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
-      </div>
-
-      <div class="pub-card">
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
         <div class="pub-venue">Neural Computing &amp; Applications · 2021</div>
         <div class="pub-title">COVIDScreen: Explainable Deep Learning Framework for Differential Diagnosis of COVID-19 Using Chest X-Rays</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong>, Rohan Pandey, Rishie Nandhan Babu</div>
-        <div class="pub-year">Neural Computing and Applications, Vol. 33 · 2021</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+        <div class="pub-authors"><strong>RK Singh</strong>, R Pandey, RN Babu</div>
+        <div class="pub-meta"><span>Neural Computing and Applications 33(14), 8871–8892</span><span class="pub-cite">📊 144 citations</span><span>2021</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1007/s00521-021-05782-1" target="_blank" class="pub-link">DOI</a><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
       </div>
 
-      <div class="pub-card">
-        <div class="pub-venue">Neural Computing &amp; Applications · 2021</div>
-        <div class="pub-title">SHEG: Summarization and Headline Generation of News Articles Using Deep Learning</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong>, Sonia Khetarpaul, Rohan Gorantla, Sai Giridhar Allada</div>
-        <div class="pub-year">Neural Computing and Applications, Vol. 33 · 2021</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
-      </div>
-
-      <div class="pub-card">
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
         <div class="pub-venue">PLOS ONE · 2020</div>
         <div class="pub-title">DMENet: Diabetic Macular Edema Diagnosis Using Hierarchical Ensemble of CNNs</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong>, Rohan Gorantla</div>
-        <div class="pub-year">PLOS ONE, Volume 15 · 2020</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+        <div class="pub-authors"><strong>RK Singh</strong>, R Gorantla</div>
+        <div class="pub-meta"><span>PLOS ONE 15(2), e0220677</span><span class="pub-cite">📊 100 citations</span><span>2020</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1371/journal.pone.0220677" target="_blank" class="pub-link">DOI</a><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
       </div>
 
-      <div class="pub-card">
-        <div class="pub-venue">IEEE · 2019</div>
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">IEEE BIBE · 2019</div>
         <div class="pub-title">Cervical Cancer Diagnosis Using CervixNet — A Deep Learning Approach</div>
-        <div class="pub-authors">Gorantla Rohan, <strong>Singh Rajeev Kumar</strong>, Pandey Rohan, Jain Mayank</div>
-        <div class="pub-year">IEEE · 2019</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+        <div class="pub-authors">G Rohan, <strong>S Rajeev Kumar</strong>, P Rohan, J Mayank</div>
+        <div class="pub-meta"><span>IEEE 19th International Conference on Bioinformatics and Bioengineering</span><span class="pub-cite">📊 59 citations</span><span>2019</span></div>
+        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/8941988" target="_blank" class="pub-link">DOI</a><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
       </div>
 
-      <div class="pub-card">
-        <div class="pub-venue">IET Communications · 2019</div>
-        <div class="pub-title">Exact Distributions for Bit Error Rate and Channel Capacity in Free-Space Optical Communication</div>
-        <div class="pub-authors">Santosh Kumar, <strong>Rajeev Kumar Singh</strong>, Karmeshu</div>
-        <div class="pub-year">IET Communications, Vol. 13 · 2019</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">PLOS ONE · 2022</div>
+        <div class="pub-title">SkiNet: A Deep Learning Framework for Skin Lesion Diagnosis with Uncertainty Estimation and Explainability</div>
+        <div class="pub-authors"><strong>RK Singh</strong>, R Gorantla, SGR Allada, P Narra</div>
+        <div class="pub-meta"><span>PLOS ONE 17(10), e0276836</span><span class="pub-cite">📊 53 citations</span><span>2022</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1371/journal.pone.0276836" target="_blank" class="pub-link">DOI</a><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
       </div>
 
-      <div class="pub-card">
-        <div class="pub-venue">IET Communications · 2018</div>
-        <div class="pub-title">A New Approximation for PDF of K Distribution: Analytical Study of QoS Parameters in Free Space Optical Communication</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong>, Santosh Kumar, Karmeshu</div>
-        <div class="pub-year">IET Communications · 2018</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">Neural Computing &amp; Applications · 2021</div>
+        <div class="pub-title">SHEG: Summarization and Headline Generation of News Articles Using Deep Learning</div>
+        <div class="pub-authors"><strong>RK Singh</strong>, S Khetarpaul, R Gorantla, SG Allada</div>
+        <div class="pub-meta"><span>Neural Computing and Applications 33(8), 3251–3265</span><span class="pub-cite">📊 37 citations</span><span>2021</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1007/s00521-020-05321-0" target="_blank" class="pub-link">DOI</a><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
       </div>
 
-      <div class="pub-card">
-        <div class="pub-venue">IEEE · 2018</div>
-        <div class="pub-title">Exact Analytical BER Expression in FSO Using α-µ Distribution Proposed as an Approximation of Gamma-Gamma PDF</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong></div>
-        <div class="pub-year">IEEE · 2018</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">NeuroImage: Clinical · 2023</div>
+        <div class="pub-title">Validation of Deep Learning Techniques for Quality Augmentation in Diffusion MRI for Clinical Studies</div>
+        <div class="pub-authors">S Aja-Fernández, C Martín-Martín, Á Planchuelo-Gómez, A Faiyaz, <strong>... RK Singh</strong> et al.</div>
+        <div class="pub-meta"><span>NeuroImage: Clinical 39, 103483</span><span class="pub-cite">📊 20 citations</span><span>2023</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1016/j.nicl.2023.103483" target="_blank" class="pub-link">DOI</a></div>
       </div>
 
-      <div class="pub-card">
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
         <div class="pub-venue">IEEE Photonics Journal · 2017</div>
         <div class="pub-title">A Novel Approximation for K Distribution: Closed-Form BER Using DPSK Modulation in Free-Space Optical Communication</div>
-        <div class="pub-authors"><strong>Rajeev Kumar Singh</strong>, Santosh Kumar</div>
-        <div class="pub-year">IEEE Photonics Journal, Vol. 9 · 2017</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+        <div class="pub-authors"><strong>RK Singh</strong>, S Kumar</div>
+        <div class="pub-meta"><span>IEEE Photonics Journal 9(5), 1–14</span><span class="pub-cite">📊 14 citations</span><span>2017</span></div>
+        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/8016328" target="_blank" class="pub-link">DOI</a></div>
       </div>
 
-      <div class="pub-card">
-        <div class="pub-venue">IEEE · 2015</div>
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">Computer Communications · 2025</div>
+        <div class="pub-title">Evaluating Conditional Handover for 5G Networks with Dynamic Obstacles</div>
+        <div class="pub-authors">S Deb, M Rathod, R Balamurugan, SK Ghosh, <strong>RK Singh</strong>, S Sanyal</div>
+        <div class="pub-meta"><span>Computer Communications 233, 108067</span><span class="pub-cite">📊 12 citations</span><span>2025</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1016/j.comcom.2024.108067" target="_blank" class="pub-link">DOI</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">Journal of Chemical Information &amp; Modeling · 2026</div>
+        <div class="pub-title">A Computational Community Blind Challenge on Pan-Coronavirus Drug Discovery Data</div>
+        <div class="pub-authors">H MacDermott-Opeskin, J Scheen, C Wognum, JT Horton, D West, <strong>... RK Singh</strong> et al.</div>
+        <div class="pub-meta"><span>JCIM 66(6), 3129–3149</span><span class="pub-cite">📊 11 citations</span><span>2026</span></div>
+        <div class="pub-links"><a href="https://doi.org/10.1021/acs.jcim.5c00493" target="_blank" class="pub-link">DOI</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">Neural Computing &amp; Applications · 2023</div>
+        <div class="pub-title">SwinDTI: Swin Transformer-Based Generalized Fast Estimation of Diffusion Tensor Parameters from Sparse Data</div>
+        <div class="pub-authors">A Tiwari, <strong>RK Singh</strong>, S Saurabh</div>
+        <div class="pub-meta"><span>Neural Computing and Applications</span><span class="pub-cite">📊 10 citations</span><span>2023</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">ICVGIP · 2022</div>
+        <div class="pub-title">Performance, Trust, or Both? COVID-19 Diagnosis and Prognosis Using Deep Ensemble Transfer Learning on X-ray Images</div>
+        <div class="pub-authors">A Tiwari, <strong>RK Singh</strong></div>
+        <div class="pub-meta"><span>Proceedings of the Thirteenth Indian Conference on Computer Vision, Graphics and Image Processing</span><span class="pub-cite">📊 6 citations</span><span>2022</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">ACML · 2024</div>
+        <div class="pub-title">Early Diagnosis of Alzheimer Through Swin-Transformer-Based Deep Learning Framework Using Sparse Diffusion Measures</div>
+        <div class="pub-authors">A Tiwari, A Singhal, SJ Shigwan, <strong>RK Singh</strong></div>
+        <div class="pub-meta"><span>Asian Conference on Machine Learning, 1369–1384</span><span class="pub-cite">📊 5 citations</span><span>2024</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">IET Communications · 2018</div>
+        <div class="pub-title">A New Approximation for PDF of K Distribution: Analytical Study of QoS Parameters in Free Space Optical Communication</div>
+        <div class="pub-authors"><strong>RK Singh</strong>, S Kumar, Karmeshu</div>
+        <div class="pub-meta"><span>IET Communications</span><span class="pub-cite">📊 5 citations</span><span>2018</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">ICCV Workshop · 2023</div>
+        <div class="pub-title">Deep Learning Framework Using Sparse Diffusion MRI for Diagnosis of Frontotemporal Dementia</div>
+        <div class="pub-authors">A Tiwari, A Singhal, SJ Shigwan, <strong>RK Singh</strong></div>
+        <div class="pub-meta"><span>Proceedings of the IEEE/CVF International Conference on Computer Vision</span><span class="pub-cite">📊 4 citations</span><span>2023</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">IET Communications · 2019</div>
+        <div class="pub-title">Exact Distributions for Bit Error Rate and Channel Capacity in Free-Space Optical Communication</div>
+        <div class="pub-authors">S Kumar, <strong>RK Singh</strong>, Karmeshu</div>
+        <div class="pub-meta"><span>IET Communications 13(18), 2966–2972</span><span class="pub-cite">📊 2 citations</span><span>2019</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">WOCC · 2018</div>
+        <div class="pub-title">Exact Analytical BER Expression in FSO Using α-µ Distribution Proposed as an Approximation of Gamma-Gamma PDF</div>
+        <div class="pub-authors"><strong>RK Singh</strong></div>
+        <div class="pub-meta"><span>2018 27th Wireless and Optical Communication Conference (WOCC), 1–5</span><span class="pub-cite">📊 2 citations</span><span>2018</span></div>
+        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/8402968" target="_blank" class="pub-link">DOI</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">Digital Discovery · 2026</div>
+        <div class="pub-title">Explainable Active Learning Framework for Ligand Binding Affinity Prediction</div>
+        <div class="pub-authors">SP Srivastava, R Gorantla, SK Chundru, CJR Winkelman, ASJS Mey, <strong>... RK Singh</strong></div>
+        <div class="pub-meta"><span>Digital Discovery</span><span class="pub-cite">📊 1 citation</span><span>2026</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">NSC · 2015</div>
         <div class="pub-title">Analysis of Compiler Optimization Techniques by Using Feature Mining Technique</div>
-        <div class="pub-authors">Tarun Kumar, <strong>Rajeev Kumar Singh</strong></div>
-        <div class="pub-year">IEEE · 2015</div>
-        <div class="pub-links"><a href="#" class="pub-link">DOI</a><a href="#" class="pub-link">BibTeX</a></div>
+        <div class="pub-authors">T Kumar, <strong>RK Singh</strong></div>
+        <div class="pub-meta"><span>2015 39th National Systems Conference (NSC), 1–6</span><span class="pub-cite">📊 1 citation</span><span>2015</span></div>
+        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/7489133" target="_blank" class="pub-link">DOI</a></div>
       </div>
 
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">bioRxiv · 2026</div>
+        <div class="pub-title">Explainable Protein-Protein Binding Affinity Prediction via Fine-Tuning Protein Language Models</div>
+        <div class="pub-authors">H Singh, <strong>RK Singh</strong>, SP Srivastava, S Pradhan, R Gorantla</div>
+        <div class="pub-meta"><span>bioRxiv, 2026.03.30.715237</span><span class="pub-cite">📊 Preprint</span><span>2026</span></div>
+        <div class="pub-links"><a href="https://www.biorxiv.org/content/10.1101/2026.03.30.715237" target="_blank" class="pub-link">bioRxiv</a></div>
+      </div>
+
+      <div class="pub-card"><button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+        <div class="pub-venue">ICICET · 2025</div>
+        <div class="pub-title">A Novel Machine Learning Framework for Predicting Desertification Trends</div>
+        <div class="pub-authors">KS Samyal, <strong>RK Singh</strong>, VV Patil</div>
+        <div class="pub-meta"><span>2025 International Conference on Innovation in Computing and Engineering Technology</span><span class="pub-cite">📊 New</span><span>2025</span></div>
+        <div class="pub-links"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" class="pub-link">Scholar</a></div>
+      </div>
+
+    </div>
+
+    <div class="admin-panel" id="pubAdminSection">
+      <div class="ap-header"><span class="ap-badge">Admin Only</span><span class="ap-title">Add Publication</span></div>
+      <div class="fg"><label>Title</label><input type="text" id="pubTitle" placeholder="Full paper title..."></div>
+      <div class="frow">
+        <div class="fg"><label>Authors</label><input type="text" id="pubAuthors" placeholder="Singh RK, ..."></div>
+        <div class="fg"><label>Venue / Journal</label><input type="text" id="pubVenue" placeholder="e.g. PLOS ONE · 2025"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Journal Details</label><input type="text" id="pubJournal" placeholder="Vol(No), pages"></div>
+        <div class="fg"><label>Year</label><input type="text" id="pubYear" placeholder="2025"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Citations</label><input type="text" id="pubCites" placeholder="e.g. 42"></div>
+        <div class="fg"><label>DOI / Link</label><input type="text" id="pubDoi" placeholder="https://doi.org/..."></div>
+      </div>
+      <button class="sub-btn" onclick="addPublication()">+ Add Publication</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ COURSES ═══════════════════════════ -->
+<!-- ═══════ COURSES ═══════ -->
 <div id="page-courses" class="page">
   <div class="sec">
-    <div class="sec-title">Courses</div>
-    <div class="gold-bar"></div>
-    <p class="sec-sub">Undergraduate and postgraduate courses offered at Shiv Nadar University</p>
+    <div class="sec-title">Courses</div><div class="gold-bar"></div>
+    <p class="sec-sub">Undergraduate and postgraduate courses at Shiv Nadar University</p>
+    <button class="admin-add-btn" onclick="showModal('addCourseModal')">+ Add Course</button>
     <div class="c-grid" id="coursesList">
-      <div class="c-card">
-        <div class="c-ic">📡</div>
-        <div class="c-code">SNU CSE · Active</div>
-        <div class="c-name">Communication Engineering</div>
-        <div class="c-desc">Principles of signal transmission, channel modeling, FSO links, atmospheric fading, and communication system design.</div>
-        <div class="c-meta"><span class="c-tag">B.Tech./M.Tech.</span><span class="c-tag">Core Course</span></div>
-      </div>
-      <div class="c-card">
-        <div class="c-ic">📐</div>
-        <div class="c-code">SNU CSE · Active</div>
-        <div class="c-name">Mathematical Modeling</div>
-        <div class="c-desc">Probability theory, stochastic processes, analytical derivations, and closed-form modeling for engineering applications.</div>
-        <div class="c-meta"><span class="c-tag">B.Tech./M.Tech.</span><span class="c-tag">Core Course</span></div>
-      </div>
-      <div class="c-card">
-        <div class="c-ic">📊</div>
-        <div class="c-code">SNU CSE · Active</div>
-        <div class="c-name">Data Science</div>
-        <div class="c-desc">Statistical learning, data analytics, machine learning algorithms, deep learning, and real-world AI applications.</div>
-        <div class="c-meta"><span class="c-tag">B.Tech./M.Tech.</span><span class="c-tag">Elective</span></div>
-      </div>
-      <div class="c-card">
-        <div class="c-ic">💹</div>
-        <div class="c-code">SNU CSE · Active</div>
-        <div class="c-name">Computational Finance</div>
-        <div class="c-desc">Quantitative models, algorithmic trading, risk assessment, Monte Carlo methods, and financial data analytics.</div>
-        <div class="c-meta"><span class="c-tag">M.Tech./Ph.D.</span><span class="c-tag">Elective</span></div>
-      </div>
-      <div class="c-card">
-        <div class="c-ic">🧠</div>
-        <div class="c-code">SNU CSE · Active</div>
-        <div class="c-name">Deep Learning</div>
-        <div class="c-desc">Neural network architectures, CNNs, RNNs, attention mechanisms, transformers, and applications in vision and language.</div>
-        <div class="c-meta"><span class="c-tag">M.Tech.</span><span class="c-tag">Elective</span></div>
-      </div>
+      <div class="c-card" id="c-comm"><div class="c-ic">📡</div><div class="c-code">SNU CSE · Active</div><div class="c-name">Communication Engineering</div><div class="c-desc">Signal transmission, FSO links, atmospheric fading, and communication system design.</div><div class="c-meta"><span class="c-tag">B.Tech./M.Tech.</span><span class="c-tag">Core</span></div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('c-comm')">🗑 Delete</button></div></div>
+      <div class="c-card" id="c-math"><div class="c-ic">📐</div><div class="c-code">SNU CSE · Active</div><div class="c-name">Mathematical Modeling</div><div class="c-desc">Probability theory, stochastic processes, and closed-form modeling for engineering problems.</div><div class="c-meta"><span class="c-tag">B.Tech./M.Tech.</span><span class="c-tag">Core</span></div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('c-math')">🗑 Delete</button></div></div>
+      <div class="c-card" id="c-ds"><div class="c-ic">📊</div><div class="c-code">SNU CSE · Active</div><div class="c-name">Data Science</div><div class="c-desc">Statistical learning, machine learning algorithms, deep learning, and real-world AI applications.</div><div class="c-meta"><span class="c-tag">B.Tech./M.Tech.</span><span class="c-tag">Elective</span></div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('c-ds')">🗑 Delete</button></div></div>
+      <div class="c-card" id="c-fin"><div class="c-ic">💹</div><div class="c-code">SNU CSE · Active</div><div class="c-name">Computational Finance</div><div class="c-desc">Quantitative models, algorithmic trading, risk assessment, and Monte Carlo methods.</div><div class="c-meta"><span class="c-tag">M.Tech./Ph.D.</span><span class="c-tag">Elective</span></div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('c-fin')">🗑 Delete</button></div></div>
+      <div class="c-card" id="c-dl"><div class="c-ic">🧠</div><div class="c-code">SNU CSE · Active</div><div class="c-name">Deep Learning</div><div class="c-desc">Neural networks, CNNs, RNNs, transformers, and applications in vision and language.</div><div class="c-meta"><span class="c-tag">M.Tech.</span><span class="c-tag">Elective</span></div><div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('c-dl')">🗑 Delete</button></div></div>
     </div>
-
     <div class="admin-panel" id="courseAdminSection">
       <div class="ap-header"><span class="ap-badge">Admin Only</span><span class="ap-title">Add New Course</span></div>
-      <div class="frow">
-        <div class="fg"><label>Course Name</label><input type="text" id="courseName" placeholder="e.g. Machine Learning"></div>
-        <div class="fg"><label>Code &amp; Status</label><input type="text" id="courseCode" placeholder="e.g. CSE501 · Spring 2026"></div>
-      </div>
-      <div class="fg"><label>Description</label><textarea id="courseDesc" rows="3" placeholder="Brief course description..."></textarea></div>
-      <div class="frow">
-        <div class="fg"><label>Level</label><select id="courseLevel"><option>B.Tech.</option><option>M.Tech.</option><option>Ph.D.</option><option>B.Tech./M.Tech.</option><option>M.Tech./Ph.D.</option></select></div>
-        <div class="fg"><label>Type</label><select id="courseCtype"><option>Core Course</option><option>Elective</option><option>Lab</option></select></div>
-      </div>
-      <div class="fg"><label>Icon (emoji)</label><input type="text" id="courseIcon" placeholder="🎓" style="width:80px;"></div>
+      <div class="frow"><div class="fg"><label>Course Name</label><input type="text" id="courseName" placeholder="e.g. Machine Learning"></div><div class="fg"><label>Code &amp; Status</label><input type="text" id="courseCode" placeholder="e.g. CSE501 · Active"></div></div>
+      <div class="fg"><label>Description</label><textarea id="courseDesc" rows="3" placeholder="Brief description..."></textarea></div>
+      <div class="frow"><div class="fg"><label>Level</label><select id="courseLevel"><option>B.Tech.</option><option>M.Tech.</option><option>Ph.D.</option><option>B.Tech./M.Tech.</option><option>M.Tech./Ph.D.</option></select></div><div class="fg"><label>Type</label><select id="courseCtype"><option>Core Course</option><option>Elective</option><option>Lab</option></select></div></div>
+      <div class="fg"><label>Icon</label><input type="text" id="courseIcon" placeholder="🎓" style="width:80px;"></div>
       <button class="sub-btn" onclick="addCourse()">+ Publish Course</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ BLOGS ═══════════════════════════ -->
+<!-- ═══════ BLOGS ═══════ -->
 <div id="page-blogs" class="page">
   <div id="blogListView">
     <div class="sec">
-      <div class="sec-title">Blog</div>
-      <div class="gold-bar"></div>
+      <div class="sec-title">Blog</div><div class="gold-bar"></div>
       <p class="sec-sub">Research insights, academic perspectives and notes from the lab</p>
+      <button class="admin-add-btn" onclick="showModal('addBlogModal')">+ Write Blog Post</button>
       <div class="blog-grid" id="blogList">
-
-        <div class="blog-card">
+        <div class="blog-card" id="blog-0">
+          <button class="blog-del-btn" onclick="deleteCard('blog-0')">✕ Delete</button>
           <div class="blog-thumb">📡</div>
-          <div class="blog-body">
-            <span class="blog-tag">Communication Engineering</span>
-            <div class="blog-title">Decoding the Atmosphere: BER Analysis in Free-Space Optical Links</div>
-            <div class="blog-exc">Free-space optical communication promises fiber-like speeds without buried cables. But the atmosphere is an adversary. Here is how we derive closed-form BER expressions that let engineers design reliable FSO links...</div>
-            <div class="blog-meta"><span>April 10, 2025</span><span>7 min read</span></div>
-            <button class="read-more-btn" onclick="openBlogPost(0)">Read More →</button>
-          </div>
+          <div class="blog-body"><span class="blog-tag">Communication Engineering</span><div class="blog-title">Decoding the Atmosphere: BER Analysis in Free-Space Optical Links</div><div class="blog-exc">FSO communication promises fiber-like speeds without cables — but the atmosphere is an adversary. Here is how we derive closed-form BER expressions...</div><div class="blog-meta-row"><span>April 10, 2025</span><span>7 min read</span></div><button class="read-more-btn" onclick="openBlogPost(0)">Read More →</button></div>
         </div>
-
-        <div class="blog-card">
+        <div class="blog-card" id="blog-1">
+          <button class="blog-del-btn" onclick="deleteCard('blog-1')">✕ Delete</button>
           <div class="blog-thumb">🩻</div>
-          <div class="blog-body">
-            <span class="blog-tag">Medical AI</span>
-            <div class="blog-title">Why Explainability is Non-Negotiable in Clinical AI</div>
-            <div class="blog-exc">A model that scores 97% accuracy on a medical benchmark is only useful in the clinic if a physician can understand and trust its reasoning. Grad-CAM heatmaps and uncertainty estimates are not optional extras — they are clinical necessities...</div>
-            <div class="blog-meta"><span>March 2, 2025</span><span>6 min read</span></div>
-            <button class="read-more-btn" onclick="openBlogPost(1)">Read More →</button>
-          </div>
+          <div class="blog-body"><span class="blog-tag">Medical AI</span><div class="blog-title">Why Explainability is Non-Negotiable in Clinical AI</div><div class="blog-exc">A model that scores 97% accuracy is only useful if a physician can understand its reasoning. Grad-CAM heatmaps and uncertainty estimates are clinical necessities...</div><div class="blog-meta-row"><span>March 2, 2025</span><span>6 min read</span></div><button class="read-more-btn" onclick="openBlogPost(1)">Read More →</button></div>
         </div>
-
-        <div class="blog-card">
+        <div class="blog-card" id="blog-2">
+          <button class="blog-del-btn" onclick="deleteCard('blog-2')">✕ Delete</button>
           <div class="blog-thumb">🌐</div>
-          <div class="blog-body">
-            <span class="blog-tag">International Programs</span>
-            <div class="blog-title">What Does It Truly Mean for an Indian University to Be Global?</div>
-            <div class="blog-exc">As Dean of International Programs at SNU, I often reflect on this question. The easy answer is counting MoUs and exchange numbers. But real internationalization runs much deeper...</div>
-            <div class="blog-meta"><span>January 18, 2025</span><span>5 min read</span></div>
-            <button class="read-more-btn" onclick="openBlogPost(2)">Read More →</button>
-          </div>
+          <div class="blog-body"><span class="blog-tag">International Programs</span><div class="blog-title">What Does It Truly Mean for an Indian University to Be Global?</div><div class="blog-exc">As Dean of International Programs at SNU, I often reflect on this question. The easy answer is counting MoUs — but real internationalization runs deeper...</div><div class="blog-meta-row"><span>January 18, 2025</span><span>5 min read</span></div><button class="read-more-btn" onclick="openBlogPost(2)">Read More →</button></div>
         </div>
-
-      </div>
-
-      <div class="admin-panel" id="blogAdminSection">
-        <div class="ap-header"><span class="ap-badge">Admin Only</span><span class="ap-title">Write New Blog Post</span></div>
-        <div class="frow">
-          <div class="fg"><label>Title</label><input type="text" id="blogTitle" placeholder="Article title..."></div>
-          <div class="fg"><label>Category</label><select id="blogCategory"><option>Communication Engineering</option><option>Medical AI</option><option>Data Science</option><option>Computational Finance</option><option>International Programs</option><option>Academia</option><option>Research</option></select></div>
-        </div>
-        <div class="fg"><label>Excerpt (shown on card)</label><textarea id="blogExcerpt" rows="2" placeholder="2–3 sentence teaser..."></textarea></div>
-        <div class="fg"><label>Full Content</label><textarea id="blogContent" rows="8" placeholder="Write your full article here. Separate paragraphs with a blank line."></textarea></div>
-        <div class="frow">
-          <div class="fg"><label>Thumbnail emoji</label><input type="text" id="blogEmoji" placeholder="📝" style="width:80px;"></div>
-          <div class="fg"><label>Read time (mins)</label><input type="number" id="blogReadTime" value="5" min="1"></div>
-        </div>
-        <button class="sub-btn" onclick="addBlogPost()">Publish Post →</button>
       </div>
     </div>
   </div>
-
-  <!-- Full post view -->
   <div id="blogPostView" class="post-view">
     <button class="back-btn" onclick="closeBlogPost()">← Back to Blogs</button>
     <div id="blogPostContent"></div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ EVENTS ═══════════════════════════ -->
+<!-- ═══════ EVENTS ═══════ -->
 <div id="page-events" class="page">
   <div class="sec">
-    <div class="sec-title">Events</div>
-    <div class="gold-bar"></div>
+    <div class="sec-title">Events</div><div class="gold-bar"></div>
     <p class="sec-sub">Conferences, invited talks, workshops, and academic seminars</p>
+    <button class="admin-add-btn" onclick="showModal('addEventModal')">+ Add Event</button>
     <div class="ev-list" id="eventsList">
-
-      <div class="ev-card">
-        <div class="ev-cal"><div class="ev-day">22</div><div class="ev-mon">Nov 2025</div></div>
-        <div>
-          <span class="ev-badge conference">Conference</span>
-          <div class="ev-title">International Conference on Data Science &amp; AI — Keynote Address</div>
-          <div class="ev-desc">Invited keynote on deep learning for medical imaging, explainability, and uncertainty estimation in clinical AI frameworks.</div>
-          <div class="ev-loc">📍 <strong>IIT Delhi, New Delhi</strong></div>
-        </div>
-      </div>
-
-      <div class="ev-card">
-        <div class="ev-cal"><div class="ev-day">08</div><div class="ev-mon">Sep 2025</div></div>
-        <div>
-          <span class="ev-badge talk">Talk</span>
-          <div class="ev-title">Invited Talk: FSO Communication — Analytical BER Modeling</div>
-          <div class="ev-desc">Presenting closed-form BER derivations for K, α-µ, and Gamma-Gamma fading channels in free-space optical systems.</div>
-          <div class="ev-loc">📍 <strong>DRDO Headquarters, New Delhi</strong></div>
-        </div>
-      </div>
-
-      <div class="ev-card">
-        <div class="ev-cal"><div class="ev-day">15</div><div class="ev-mon">Jul 2025</div></div>
-        <div>
-          <span class="ev-badge workshop">Workshop</span>
-          <div class="ev-title">SNU International Academic Partnerships Workshop</div>
-          <div class="ev-desc">Hosting partner universities for MoU discussions, student exchange programme planning, and joint research initiatives.</div>
-          <div class="ev-loc">📍 <strong>Shiv Nadar University, Greater Noida</strong></div>
-        </div>
-      </div>
-
-      <div class="ev-card">
-        <div class="ev-cal"><div class="ev-day">04</div><div class="ev-mon">Mar 2025</div></div>
-        <div>
-          <span class="ev-badge seminar">Seminar</span>
-          <div class="ev-title">Dept. Seminar: Uncertainty Estimation in Medical Deep Learning</div>
-          <div class="ev-desc">Seminar on Monte Carlo dropout and Bayesian deep learning approaches for reliable diagnostic systems.</div>
-          <div class="ev-loc">📍 <strong>CSE Dept., Shiv Nadar University</strong></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="admin-panel" id="eventAdminSection">
-      <div class="ap-header"><span class="ap-badge">Admin Only</span><span class="ap-title">Add New Event</span></div>
-      <div class="frow">
-        <div class="fg"><label>Event Title</label><input type="text" id="eventTitle" placeholder="Event name..."></div>
-        <div class="fg"><label>Type</label><select id="eventType"><option value="conference">Conference</option><option value="seminar">Seminar</option><option value="workshop">Workshop</option><option value="talk">Invited Talk</option></select></div>
-      </div>
-      <div class="frow">
-        <div class="fg"><label>Day</label><input type="text" id="eventDay" placeholder="15"></div>
-        <div class="fg"><label>Month &amp; Year</label><input type="text" id="eventMonth" placeholder="Jan 2026"></div>
-      </div>
-      <div class="fg"><label>Location</label><input type="text" id="eventLocation" placeholder="e.g. IIT Bombay, Mumbai"></div>
-      <div class="fg"><label>Description</label><textarea id="eventDesc" rows="3" placeholder="Brief event description..."></textarea></div>
-      <button class="sub-btn" onclick="addEvent()">+ Add Event</button>
+      <div class="ev-card" id="ev-1"><div class="ev-cal"><div class="ev-day">22</div><div class="ev-mon">Nov 2025</div></div><div><span class="ev-badge conference">Conference</span><div class="ev-title">International Conference on Data Science &amp; AI — Keynote</div><div class="ev-desc">Invited keynote on deep learning for medical imaging and explainable AI frameworks.</div><div class="ev-loc">📍 <strong>IIT Delhi, New Delhi</strong></div></div><div class="card-admin-bar" style="grid-column:1/-1;"><button class="ca-btn del" onclick="deleteCard('ev-1')">🗑 Delete</button></div></div>
+      <div class="ev-card" id="ev-2"><div class="ev-cal"><div class="ev-day">08</div><div class="ev-mon">Sep 2025</div></div><div><span class="ev-badge talk">Talk</span><div class="ev-title">Invited Talk: FSO Communication — Analytical BER Modeling</div><div class="ev-desc">Presenting closed-form BER derivations for atmospheric fading channels to DRDO scientists.</div><div class="ev-loc">📍 <strong>DRDO HQ, New Delhi</strong></div></div><div class="card-admin-bar" style="grid-column:1/-1;"><button class="ca-btn del" onclick="deleteCard('ev-2')">🗑 Delete</button></div></div>
+      <div class="ev-card" id="ev-3"><div class="ev-cal"><div class="ev-day">15</div><div class="ev-mon">Jul 2025</div></div><div><span class="ev-badge workshop">Workshop</span><div class="ev-title">SNU International Academic Partnerships Workshop</div><div class="ev-desc">Hosting partner universities for MoU discussions and student exchange planning.</div><div class="ev-loc">📍 <strong>Shiv Nadar University, Greater Noida</strong></div></div><div class="card-admin-bar" style="grid-column:1/-1;"><button class="ca-btn del" onclick="deleteCard('ev-3')">🗑 Delete</button></div></div>
+      <div class="ev-card" id="ev-4"><div class="ev-cal"><div class="ev-day">04</div><div class="ev-mon">Mar 2025</div></div><div><span class="ev-badge seminar">Seminar</span><div class="ev-title">Dept. Seminar: Uncertainty Estimation in Medical Deep Learning</div><div class="ev-desc">Seminar on Monte Carlo dropout and Bayesian deep learning for reliable diagnostic systems.</div><div class="ev-loc">📍 <strong>CSE Dept., SNU</strong></div></div><div class="card-admin-bar" style="grid-column:1/-1;"><button class="ca-btn del" onclick="deleteCard('ev-4')">🗑 Delete</button></div></div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
+<!-- ═══════ CONTACT ═══════ -->
 <div id="page-contact" class="page">
   <div class="sec">
-    <div class="sec-title">Contact</div>
-    <div class="gold-bar"></div>
-    <p class="sec-sub">For research collaboration, international programme enquiries, or academic discussions</p>
+    <div class="sec-title">Contact</div><div class="gold-bar"></div>
+    <p class="sec-sub">For research collaboration, international programmes, or academic discussions</p>
     <div class="ct-grid">
       <div>
-        <div class="ct-item">
-          <div class="ct-ic">📧</div>
-          <div><div class="ct-lbl">Email</div><div class="ct-val">rajeev.singh@snu.edu.in</div></div>
-        </div>
-        <div class="ct-item">
-          <div class="ct-ic">🏛</div>
-          <div><div class="ct-lbl">Department</div><div class="ct-val">Computer Science &amp; Engineering, School of Engineering, SNU</div></div>
-        </div>
-        <div class="ct-item">
-          <div class="ct-ic">📍</div>
-          <div><div class="ct-lbl">Address</div><div class="ct-val">Shiv Nadar Institution of Eminence, NH 91, Tehsil Dadri, Greater Noida, UP — 201314</div></div>
-        </div>
-        <div class="ct-item">
-          <div class="ct-ic">📞</div>
-          <div><div class="ct-lbl">University Phone</div><div class="ct-val">+91-120-7170100 · +91-120-2662002</div></div>
-        </div>
-        <div class="ct-item">
-          <div class="ct-ic">🌐</div>
-          <div>
-            <div class="ct-lbl">Online Profiles</div>
-            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" target="_blank" class="pub-link">Google Scholar</a>
-              <a href="https://snu.edu.in/faculty/rajeev-kumar-singh/" target="_blank" class="pub-link">SNU Faculty Page</a>
-              <a href="https://in.linkedin.com/in/rajeevkumarsingh" target="_blank" class="pub-link">LinkedIn</a>
-            </div>
-          </div>
-        </div>
+        <div class="ct-item"><div class="ct-ic">📧</div><div><div class="ct-lbl">Email</div><div class="ct-val">rajeev.singh@snu.edu.in</div></div></div>
+        <div class="ct-item"><div class="ct-ic">🏛</div><div><div class="ct-lbl">Department</div><div class="ct-val">Computer Science &amp; Engineering, School of Engineering, SNU</div></div></div>
+        <div class="ct-item"><div class="ct-ic">📍</div><div><div class="ct-lbl">Address</div><div class="ct-val">Shiv Nadar Institution of Eminence, NH 91, Tehsil Dadri, Greater Noida, UP — 201314</div></div></div>
+        <div class="ct-item"><div class="ct-ic">📞</div><div><div class="ct-lbl">Phone</div><div class="ct-val">+91-120-7170100 · +91-120-2662002</div></div></div>
+        <div class="ct-item"><div class="ct-ic">🌐</div><div><div class="ct-lbl">Profiles</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><a href="https://scholar.google.com/citations?user=Kb4ah6oAAAAJ&hl=en" target="_blank" class="pub-link">Google Scholar</a><a href="https://snu.edu.in/faculty/rajeev-kumar-singh/" target="_blank" class="pub-link">SNU Page</a><a href="https://in.linkedin.com/in/rajeevkumarsingh" target="_blank" class="pub-link">LinkedIn</a></div></div></div>
       </div>
-
       <div class="ct-form">
         <div class="ct-form-title">Send a Message</div>
         <div class="ct-form-sub">Reach out to Prof. Singh for academic or research enquiries.</div>
         <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"></div>
         <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
-        <div class="fg"><label>Subject</label>
-          <select><option>Research Collaboration</option><option>International Programs</option><option>Ph.D. Enquiry</option><option>Speaking Invitation</option><option>General Enquiry</option></select>
-        </div>
+        <div class="fg"><label>Subject</label><select><option>Research Collaboration</option><option>International Programs</option><option>PhD Enquiry</option><option>Speaking Invitation</option><option>General Enquiry</option></select></div>
         <div class="fg"><label>Message</label><textarea rows="5" placeholder="Your message..."></textarea></div>
         <button class="sub-btn" onclick="showToast('Message sent! Prof. Singh will respond shortly.')">Send Message</button>
       </div>
@@ -1147,232 +807,375 @@ footer strong { color:var(--gold); }
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer>
   <strong>Prof. Rajeev Kumar Singh</strong> · Professor &amp; Dean (International Programs)<br>
-  Department of Computer Science &amp; Engineering · Shiv Nadar Institution of Eminence, Delhi-NCR<br>
+  Department of CSE · Shiv Nadar Institution of Eminence, Delhi-NCR<br>
   <span style="font-size:11.5px;margin-top:4px;display:block;opacity:0.6;">© 2025 All rights reserved.</span>
 </footer>
 
-<!-- ADMIN MODAL -->
+<!-- ═══════ MODALS ═══════ -->
+<!-- Admin Login -->
 <div class="overlay" id="adminModal">
   <div class="modal">
-    <h2>Admin Login</h2>
-    <p>Restricted to Prof. Rajeev Kumar Singh for content management only.</p>
-    <div class="fg"><label>Username</label><input type="text" id="adminUser" placeholder="Username" autocomplete="off"></div>
-    <div class="fg"><label>Password</label><input type="password" id="adminPass" placeholder="Password"></div>
-    <div id="loginErr" style="font-size:12.5px;color:#c62828;display:none;margin-top:-8px;">Incorrect credentials. Please try again.</div>
-    <div class="modal-acts">
-      <button class="btn-cancel" onclick="closeAdminModal()">Cancel</button>
-      <button class="sub-btn" onclick="adminLogin()">Login</button>
-    </div>
+    <h2>Admin Login</h2><p>Restricted to Prof. Rajeev Kumar Singh for content management.</p>
+    <div class="fg"><label>Username</label><input type="text" id="adminUser" autocomplete="off"></div>
+    <div class="fg"><label>Password</label><input type="password" id="adminPass"></div>
+    <div id="loginErr" style="font-size:12.5px;color:#c62828;display:none;margin-top:-8px;">Incorrect credentials.</div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('adminModal')">Cancel</button><button class="sub-btn" onclick="adminLogin()">Login</button></div>
+  </div>
+</div>
+
+<!-- Add Publication -->
+<div class="overlay" id="addPubModal">
+  <div class="modal">
+    <h2>Add Publication</h2>
+    <div class="fg"><label>Title</label><input type="text" id="m_pubTitle" placeholder="Full paper title..."></div>
+    <div class="frow"><div class="fg"><label>Authors</label><input type="text" id="m_pubAuthors" placeholder="Singh RK, ..."></div><div class="fg"><label>Venue Label</label><input type="text" id="m_pubVenue" placeholder="PLOS ONE · 2025"></div></div>
+    <div class="frow"><div class="fg"><label>Journal Details</label><input type="text" id="m_pubJournal" placeholder="Vol(No), pages"></div><div class="fg"><label>Year</label><input type="text" id="m_pubYear" placeholder="2025"></div></div>
+    <div class="frow"><div class="fg"><label>Citations</label><input type="text" id="m_pubCites" placeholder="e.g. 42"></div><div class="fg"><label>DOI / URL</label><input type="text" id="m_pubDoi" placeholder="https://doi.org/..."></div></div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('addPubModal')">Cancel</button><button class="sub-btn" onclick="addPublicationModal()">Add</button></div>
+  </div>
+</div>
+
+<!-- Add Blog -->
+<div class="overlay" id="addBlogModal">
+  <div class="modal">
+    <h2>Write Blog Post</h2>
+    <div class="frow"><div class="fg"><label>Title</label><input type="text" id="m_blogTitle" placeholder="Article title..."></div><div class="fg"><label>Category</label><select id="m_blogCategory"><option>Communication Engineering</option><option>Medical AI</option><option>AI in Drug Discovery</option><option>Data Science</option><option>International Programs</option><option>Academia</option><option>Research</option></select></div></div>
+    <div class="fg"><label>Excerpt</label><textarea id="m_blogExcerpt" rows="2" placeholder="2–3 sentence teaser..."></textarea></div>
+    <div class="fg"><label>Full Content</label><textarea id="m_blogContent" rows="7" placeholder="Write your article. Separate paragraphs with blank lines."></textarea></div>
+    <div class="frow"><div class="fg"><label>Emoji</label><input type="text" id="m_blogEmoji" placeholder="📝" style="width:70px;"></div><div class="fg"><label>Read time (min)</label><input type="number" id="m_blogReadTime" value="5" min="1"></div></div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('addBlogModal')">Cancel</button><button class="sub-btn" onclick="addBlogModal()">Publish</button></div>
+  </div>
+</div>
+
+<!-- Add Event -->
+<div class="overlay" id="addEventModal">
+  <div class="modal">
+    <h2>Add Event</h2>
+    <div class="frow"><div class="fg"><label>Title</label><input type="text" id="m_evTitle" placeholder="Event name..."></div><div class="fg"><label>Type</label><select id="m_evType"><option value="conference">Conference</option><option value="seminar">Seminar</option><option value="workshop">Workshop</option><option value="talk">Invited Talk</option></select></div></div>
+    <div class="frow"><div class="fg"><label>Day</label><input type="text" id="m_evDay" placeholder="15"></div><div class="fg"><label>Month &amp; Year</label><input type="text" id="m_evMonth" placeholder="Jan 2026"></div></div>
+    <div class="fg"><label>Location</label><input type="text" id="m_evLocation" placeholder="e.g. IIT Bombay, Mumbai"></div>
+    <div class="fg"><label>Description</label><textarea id="m_evDesc" rows="3" placeholder="Brief description..."></textarea></div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('addEventModal')">Cancel</button><button class="sub-btn" onclick="addEventModal()">Add</button></div>
+  </div>
+</div>
+
+<!-- Add Course -->
+<div class="overlay" id="addCourseModal">
+  <div class="modal">
+    <h2>Add Course</h2>
+    <div class="frow"><div class="fg"><label>Course Name</label><input type="text" id="m_courseName" placeholder="e.g. Machine Learning"></div><div class="fg"><label>Code &amp; Status</label><input type="text" id="m_courseCode" placeholder="CSE501 · Active"></div></div>
+    <div class="fg"><label>Description</label><textarea id="m_courseDesc" rows="3" placeholder="Brief description..."></textarea></div>
+    <div class="frow"><div class="fg"><label>Level</label><select id="m_courseLevel"><option>B.Tech.</option><option>M.Tech.</option><option>Ph.D.</option><option>B.Tech./M.Tech.</option><option>M.Tech./Ph.D.</option></select></div><div class="fg"><label>Type</label><select id="m_courseCtype"><option>Core Course</option><option>Elective</option><option>Lab</option></select></div></div>
+    <div class="fg"><label>Icon</label><input type="text" id="m_courseIcon" placeholder="🎓" style="width:70px;"></div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('addCourseModal')">Cancel</button><button class="sub-btn" onclick="addCourseModal()">Add</button></div>
+  </div>
+</div>
+
+<!-- Add Focus Area -->
+<div class="overlay" id="addFocusModal">
+  <div class="modal">
+    <h2>Add Focus Area</h2>
+    <div class="frow"><div class="fg"><label>Title</label><input type="text" id="m_focusTitle" placeholder="e.g. AI in Drug Discovery"></div><div class="fg"><label>Icon</label><input type="text" id="m_focusIcon" placeholder="💊" style="width:70px;"></div></div>
+    <div class="fg"><label>Description</label><textarea id="m_focusDesc" rows="3" placeholder="Brief description..."></textarea></div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('addFocusModal')">Cancel</button><button class="sub-btn" onclick="addFocusModal()">Add</button></div>
+  </div>
+</div>
+
+<!-- Add Member -->
+<div class="overlay" id="addMemberModal">
+  <div class="modal">
+    <h2>Add Lab Member</h2>
+    <div class="fg"><label>Full Name</label><input type="text" id="m_memName" placeholder="e.g. Priya Sharma"></div>
+    <div class="fg"><label>Photo URL (optional)</label><input type="text" id="m_memPhoto" placeholder="https://..."></div>
+    <div class="frow"><div class="fg"><label>Scholar URL (optional)</label><input type="text" id="m_memScholar" placeholder="https://scholar.google.com/..."></div><div class="fg"><label>LinkedIn URL (optional)</label><input type="text" id="m_memLinkedin" placeholder="https://linkedin.com/..."></div></div>
+    <div class="fg"><label>Initials (for fallback avatar)</label><input type="text" id="m_memInitials" placeholder="AB" style="width:80px;"></div>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('addMemberModal')">Cancel</button><button class="sub-btn" onclick="addMemberModal()">Add Member</button></div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="overlay" id="confirmModal">
+  <div class="confirm-modal">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to remove this item? This cannot be undone.</p>
+    <div class="modal-acts"><button class="btn-cancel" onclick="closeModal('confirmModal')">Cancel</button><button class="btn-danger" id="confirmDeleteBtn">Delete</button></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* ── DATA ── */
-const ADMIN_USER = 'rajeev', ADMIN_PASS = 'snu2025';
-let isAdmin = false;
+const ADMIN_USER='rajeev', ADMIN_PASS='snu2025';
+let isAdmin=false;
+let currentMemberTarget='fullTimeGrid', currentMemberRole='Full-Time PhD Scholar';
+let memberIdCounter=100, focusIdCounter=200, evIdCounter=10, blogDynCounter=10, courseIdCounter=50;
 
-const BLOG_DATA = [
-  {
-    title: "Decoding the Atmosphere: BER Analysis in Free-Space Optical Links",
-    category: "Communication Engineering",
-    excerpt: "Free-space optical communication promises fiber-like speeds without buried cables. But the atmosphere is an adversary. Here is how we derive closed-form BER expressions that let engineers design reliable FSO links...",
-    content: `Free-space optical (FSO) communication has emerged as one of the most promising technologies for high-bandwidth, last-mile wireless connectivity. The fundamental idea is elegant: transmit optical beams through open air and achieve data rates comparable to fiber optics — without the cost and time of laying cables.
-
-The central technical challenge is the turbulent atmosphere. Temperature gradients, humidity, aerosols, and turbulent air pockets cause random fluctuations in the refractive index of the atmosphere. At the receiver, this manifests as intensity fading — unpredictable rises and drops in signal strength that can cause bit errors.
-
-To design reliable FSO systems, engineers need accurate statistical models of this fading. Three probability distributions have proven particularly useful: the Log-Normal distribution for weak turbulence conditions, the Gamma-Gamma distribution for moderate-to-strong turbulence (the most practically relevant regime), and the K distribution for strong turbulence with negligible line-of-sight component.
-
-My research has focused on deriving exact, closed-form Bit Error Rate (BER) expressions under each of these distributions for practical modulation schemes — particularly DPSK (Differential Phase Shift Keying). A closed-form expression is far more useful to a systems engineer than a Monte Carlo simulation: it directly shows how BER depends on average signal-to-noise ratio, link distance, and turbulence strength, enabling rapid design-space exploration.
-
-A key contribution in this line of work was proposing the α-µ distribution as an accurate approximation to the Gamma-Gamma PDF, and deriving an exact BER expression under this approximation. The α-µ distribution has mathematical properties that make BER integration tractable while preserving the statistical shape of Gamma-Gamma fading closely.
-
-The practical impact: with reliable analytical BER models, systems engineers can size FSO links correctly, design adaptive optics and modulation schemes, and build urban communication infrastructure that remains reliable even through fog, rain, and turbulence.`,
-    date: "April 10, 2025", readTime: 7, emoji: "📡"
-  },
-  {
-    title: "Why Explainability is Non-Negotiable in Clinical AI",
-    category: "Medical AI",
-    excerpt: "A model that scores 97% accuracy on a medical benchmark is only useful in the clinic if a physician can understand and trust its reasoning. Grad-CAM heatmaps and uncertainty estimates are not optional extras — they are clinical necessities...",
-    content: `The past five years have seen remarkable progress in applying deep learning to medical imaging. Convolutional neural networks now match or exceed specialist-level accuracy on tasks such as diabetic retinopathy screening, skin lesion classification, COVID-19 detection from chest X-rays, and cervical cancer identification. Our lab has contributed to several of these advances through SkiNet, DMENet, COVIDScreen, and CervixNet.
-
-Yet clinical adoption remains frustratingly slow. The reason is simple and understandable: no physician will act on a diagnosis from a black box, however accurate. A radiologist reviewing a chest X-ray needs to know not just what the model concluded, but where it looked and why it believes what it believes.
-
-In SkiNet and COVIDScreen, we addressed this directly by integrating Grad-CAM (Gradient-weighted Class Activation Mapping). Grad-CAM produces saliency heatmaps — visual overlays on the original image that highlight the regions driving the model's prediction. For a skin lesion diagnosis, this might illuminate the irregular border region. For a COVID chest X-ray, it might highlight the characteristic bilateral ground-glass opacities. The physician can verify whether the model is attending to clinically meaningful features, or whether it has latched onto some imaging artifact.
-
-The second dimension is uncertainty. Medical decisions are not binary with equal stakes — the cost of a false negative for cancer is vastly higher than a false positive. In our framework, we use Monte Carlo dropout at inference time: the model performs multiple stochastic forward passes, and the variance of predictions across these passes quantifies uncertainty. A high-uncertainty prediction is automatically flagged for physician review rather than presented as a confident diagnosis.
-
-Together, these mechanisms transform a deep learning model from an opaque oracle into a collaborative diagnostic aid — one that augments clinical expertise rather than attempting to replace it. This is the right paradigm for AI in healthcare, and it is the one our lab is committed to.`,
-    date: "March 2, 2025", readTime: 6, emoji: "🩻"
-  },
-  {
-    title: "What Does It Truly Mean for an Indian University to Be Global?",
-    category: "International Programs",
-    excerpt: "As Dean of International Programs at SNU, I often reflect on this question. The easy answer is counting MoUs and exchange numbers. But real internationalization runs much deeper...",
-    content: `When I took on the role of Dean of International Programs at Shiv Nadar University, I was struck immediately by a deceptively simple question: what does it truly mean for an Indian university to be global?
-
-The surface-level answer involves numbers — MoUs with foreign universities, student exchange volumes, visiting faculty headcounts. These metrics matter and deserve tracking. But they can mislead. A university that signs fifty agreements and sends twenty students abroad per year is not necessarily more globalized than one that sends five students into deep, transformative collaborative research experiences that produce joint publications and lasting intellectual relationships.
-
-At SNU, we have tried to prioritize depth over breadth. Our partnerships are built around genuine shared research agendas, co-supervised doctoral students, and faculty exchanges where visiting scholars spend enough time on campus to contribute meaningfully to research groups — not just to give a single seminar.
-
-The second dimension is inward globalization. The majority of our students will not spend a semester abroad, but every one of them should develop genuine global competencies. This means internationalizing the curriculum, exposing students to cross-cultural discourse, and bringing the world's intellectual diversity into our classrooms — through visiting scholars, international case studies, and collaborative online projects with partner universities.
-
-The third and most important dimension is India's contribution to global knowledge. For too long, Indian academic institutions have been consumers of frameworks, methods, and paradigms developed elsewhere. The ambition I hold for SNU — and for Indian higher education more broadly — is to become a recognized site of original inquiry. A place where the world sends its scholars to learn, not only the other way around.
-
-That shift takes time, sustained investment, and an uncompromising commitment to research excellence. But it is underway, and I believe the next decade will mark a genuine inflection point for Indian universities on the world stage.`,
-    date: "January 18, 2025", readTime: 5, emoji: "🌐"
-  }
+const BLOG_DATA=[
+  {title:"Decoding the Atmosphere: BER Analysis in Free-Space Optical Links",category:"Communication Engineering",excerpt:"FSO communication promises fiber-like speeds without cables — but the atmosphere is an adversary. Here is how we derive closed-form BER expressions...",content:`Free-space optical (FSO) communication has emerged as a compelling technology for high-bandwidth last-mile wireless connectivity. The idea is elegant: transmit optical beams through open air and achieve fiber-comparable data rates without burying cables.\n\nThe central challenge is the turbulent atmosphere. Temperature gradients, humidity, and aerosols cause random fluctuations in the refractive index, producing intensity fading at the receiver.\n\nThree probability distributions are most useful for modeling this fading: Log-Normal for weak turbulence, Gamma-Gamma for moderate-to-strong turbulence, and the K distribution for strong scattering with negligible line-of-sight.\n\nMy research derived exact closed-form BER expressions under each of these distributions for practical modulation schemes like DPSK. The α-µ distribution was proposed as an accurate Gamma-Gamma approximation, enabling tractable BER integration while preserving the statistical shape closely.\n\nWith reliable analytical BER models, systems engineers can size FSO links correctly, design adaptive optics, and build urban communication infrastructure that remains reliable through fog, rain, and turbulence.`,date:"April 10, 2025",readTime:7,emoji:"📡"},
+  {title:"Why Explainability is Non-Negotiable in Clinical AI",category:"Medical AI",excerpt:"A model that scores 97% accuracy is only useful if a physician can understand its reasoning. Grad-CAM heatmaps and uncertainty estimates are clinical necessities...",content:`Convolutional neural networks now match specialist-level accuracy on skin lesion classification, macular edema detection, COVID-19 screening, and cervical cancer identification. Our lab has contributed through SkiNet, DMENet, COVIDScreen, and CervixNet.\n\nYet clinical adoption remains slow. No physician will act on a black-box diagnosis, however accurate. A radiologist needs to know not just what the model concluded, but where it looked and why it believes what it believes.\n\nIn SkiNet and COVIDScreen we integrated Grad-CAM — saliency heatmaps overlaid on the original image that highlight the regions driving the model's prediction. The physician can verify whether the model attends to clinically meaningful features or imaging artifacts.\n\nWe also use Monte Carlo dropout for uncertainty estimation. Multiple stochastic forward passes generate a distribution of predictions — high variance signals uncertainty and flags the case for physician review rather than automated diagnosis.\n\nTogether, these mechanisms transform deep learning from an opaque oracle into a collaborative diagnostic aid that augments clinical expertise rather than replacing it.`,date:"March 2, 2025",readTime:6,emoji:"🩻"},
+  {title:"What Does It Truly Mean for an Indian University to Be Global?",category:"International Programs",excerpt:"As Dean of International Programs at SNU, I often reflect on this question. The easy answer is counting MoUs — but real internationalization runs deeper...",content:`When I took on the role of Dean of International Programs at SNU, I was struck by a deceptively simple question: what does it truly mean for an Indian university to be global?\n\nThe surface answer involves numbers — MoUs signed, exchange volumes, visiting faculty counts. These matter. But a university that signs fifty agreements and sends twenty students abroad is not necessarily more global than one that sends five students into deep, transformative collaborative research that produces joint publications and lasting intellectual relationships.\n\nAt SNU we prioritize depth over breadth. Our partnerships are built around genuine shared research agendas, co-supervised doctoral students, and faculty exchanges where visiting scholars contribute meaningfully to research groups — not just give a single seminar.\n\nThe second dimension is inward globalization: creating a campus where Indian students develop global competencies without leaving the country — through internationalized curricula, visiting international scholars, and collaborative online projects.\n\nThe third and most important dimension is India's contribution to global knowledge. Indian academia has historically consumed frameworks developed elsewhere. The ambition I hold for SNU is to become a site of original inquiry that the world looks to — not only the other way around.`,date:"January 18, 2025",readTime:5,emoji:"🌐"}
 ];
 
-/* ── NAVIGATION ── */
-function showPage(id, linkEl) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  const pg = document.getElementById('page-' + id);
-  if (pg) pg.classList.add('active');
-  if (linkEl) linkEl.classList.add('active');
-  closeBlogPost();
-  window.scrollTo(0, 0);
+/* ── NAV ── */
+function showPage(id,linkEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  if(linkEl)linkEl.classList.add('active');
+  closeBlogPost(); window.scrollTo(0,0);
 }
 
+/* ── MODAL HELPERS ── */
+function showModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeAllModals(){document.querySelectorAll('.overlay').forEach(o=>o.classList.remove('open'));}
+
 /* ── ADMIN ── */
-function openAdminModal() {
-  if (isAdmin) { adminLogout(); return; }
-  document.getElementById('adminModal').classList.add('open');
-  document.getElementById('loginErr').style.display = 'none';
-  document.getElementById('adminUser').value = '';
-  document.getElementById('adminPass').value = '';
-  setTimeout(() => document.getElementById('adminUser').focus(), 100);
+function openAdminModal(){
+  if(isAdmin){adminLogout();return;}
+  showModal('adminModal');
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('adminUser').value='';
+  document.getElementById('adminPass').value='';
+  setTimeout(()=>document.getElementById('adminUser').focus(),100);
 }
-function closeAdminModal() { document.getElementById('adminModal').classList.remove('open'); }
-function adminLogin() {
-  const u = document.getElementById('adminUser').value.trim();
-  const p = document.getElementById('adminPass').value.trim();
-  if (u === ADMIN_USER && p === ADMIN_PASS) {
-    isAdmin = true; closeAdminModal();
-    const btn = document.getElementById('adminBtn');
-    btn.textContent = 'Admin ✓'; btn.classList.add('on');
-    document.querySelectorAll('.admin-panel').forEach(el => el.classList.add('show'));
+function adminLogin(){
+  const u=document.getElementById('adminUser').value.trim();
+  const p=document.getElementById('adminPass').value.trim();
+  if(u===ADMIN_USER&&p===ADMIN_PASS){
+    isAdmin=true; closeModal('adminModal');
+    document.getElementById('adminBtn').textContent='Admin ✓';
+    document.getElementById('adminBtn').classList.add('on');
+    document.body.classList.add('admin-active');
+    document.querySelectorAll('.admin-panel').forEach(el=>el.classList.add('show'));
     showToast('Welcome, Prof. Singh! Admin mode active.');
   } else {
-    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('loginErr').style.display='block';
   }
 }
-function adminLogout() {
-  isAdmin = false;
-  const btn = document.getElementById('adminBtn');
-  btn.textContent = '⚙ Admin'; btn.classList.remove('on');
-  document.querySelectorAll('.admin-panel').forEach(el => el.classList.remove('show'));
-  showToast('Logged out successfully.');
+function adminLogout(){
+  isAdmin=false;
+  document.getElementById('adminBtn').textContent='⚙ Admin';
+  document.getElementById('adminBtn').classList.remove('on');
+  document.body.classList.remove('admin-active');
+  document.querySelectorAll('.admin-panel').forEach(el=>el.classList.remove('show'));
+  showToast('Logged out.');
 }
 
 /* ── TOAST ── */
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3200);
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+/* ── DELETE (generic) ── */
+function deleteCard(id){
+  const el=document.getElementById(id);
+  if(!el){showToast('Item not found.');return;}
+  const overlay=document.getElementById('confirmModal');
+  overlay.classList.add('open');
+  document.getElementById('confirmDeleteBtn').onclick=()=>{
+    el.remove(); overlay.classList.remove('open');
+    showToast('Item removed.');
+  };
 }
 
 /* ── BLOG ── */
-function addBlogPost() {
-  const title   = document.getElementById('blogTitle').value.trim();
-  const excerpt = document.getElementById('blogExcerpt').value.trim();
-  const content = document.getElementById('blogContent').value.trim();
-  const category= document.getElementById('blogCategory').value;
-  const emoji   = document.getElementById('blogEmoji').value.trim() || '✏️';
-  const rt      = parseInt(document.getElementById('blogReadTime').value) || 5;
-  if (!title || !content) { showToast('Please fill in title and content.'); return; }
-  const now = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
-  const idx = BLOG_DATA.length;
-  BLOG_DATA.push({ title, category, excerpt: excerpt || content.slice(0,120)+'...', content, date:now, readTime:rt, emoji });
-  const card = document.createElement('div');
-  card.className = 'blog-card';
-  card.innerHTML = `
+function addBlogModal(){
+  const title=document.getElementById('m_blogTitle').value.trim();
+  const content=document.getElementById('m_blogContent').value.trim();
+  const category=document.getElementById('m_blogCategory').value;
+  const excerpt=document.getElementById('m_blogExcerpt').value.trim();
+  const emoji=document.getElementById('m_blogEmoji').value.trim()||'✏️';
+  const rt=parseInt(document.getElementById('m_blogReadTime').value)||5;
+  if(!title||!content){showToast('Title and content required.');return;}
+  const now=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const idx=BLOG_DATA.length;
+  BLOG_DATA.push({title,category,excerpt:excerpt||content.slice(0,120)+'...',content,date:now,readTime:rt,emoji});
+  const bid='blog-dyn-'+(blogDynCounter++);
+  const card=document.createElement('div');
+  card.className='blog-card'; card.id=bid;
+  card.innerHTML=`<button class="blog-del-btn" onclick="deleteCard('${bid}')">✕ Delete</button>
     <div class="blog-thumb" style="height:150px;font-size:42px;background:linear-gradient(135deg,var(--ink),var(--ink-soft));display:flex;align-items:center;justify-content:center;">${emoji}</div>
-    <div class="blog-body">
-      <span class="blog-tag">${category}</span>
-      <div class="blog-title">${title}</div>
-      <div class="blog-exc">${excerpt || content.slice(0,120)+'...'}</div>
-      <div class="blog-meta"><span>${now}</span><span>${rt} min read</span></div>
-      <button class="read-more-btn" onclick="openBlogPost(${idx})">Read More →</button>
-    </div>`;
+    <div class="blog-body"><span class="blog-tag">${category}</span><div class="blog-title">${title}</div>
+    <div class="blog-exc">${excerpt||content.slice(0,120)+'...'}</div>
+    <div class="blog-meta-row"><span>${now}</span><span>${rt} min read</span></div>
+    <button class="read-more-btn" onclick="openBlogPost(${idx})">Read More →</button></div>`;
   document.getElementById('blogList').appendChild(card);
-  ['blogTitle','blogExcerpt','blogContent','blogEmoji'].forEach(id => document.getElementById(id).value='');
-  showToast('Blog post published successfully!');
+  ['m_blogTitle','m_blogExcerpt','m_blogContent','m_blogEmoji'].forEach(id=>document.getElementById(id).value='');
+  closeModal('addBlogModal'); showToast('Blog post published!');
 }
 
-function openBlogPost(idx) {
-  const p = BLOG_DATA[idx];
-  document.getElementById('blogListView').style.display = 'none';
-  const v = document.getElementById('blogPostView'); v.classList.add('open');
-  const paras = p.content.split('\n\n').filter(Boolean)
-    .map(t => `<p style="margin-bottom:20px;font-size:16px;line-height:1.85;color:var(--muted);">${t.replace(/\n/g,' ')}</p>`)
-    .join('');
-  document.getElementById('blogPostContent').innerHTML = `
+function openBlogPost(idx){
+  const p=BLOG_DATA[idx];
+  if(!p){showToast('Post not found.');return;}
+  document.getElementById('blogListView').style.display='none';
+  const v=document.getElementById('blogPostView'); v.classList.add('open');
+  const paras=p.content.split('\n\n').filter(Boolean).map(t=>`<p style="margin-bottom:20px;font-size:16px;line-height:1.85;color:var(--muted);">${t.replace(/\n/g,' ')}</p>`).join('');
+  document.getElementById('blogPostContent').innerHTML=`
     <span style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-family:'JetBrains Mono',monospace;">${p.category}</span>
-    <h1 style="font-family:'Libre Baskerville',serif;font-size:36px;color:var(--ink);margin:14px 0 10px;line-height:1.15;">${p.title}</h1>
+    <h1 style="font-family:'Libre Baskerville',serif;font-size:34px;color:var(--ink);margin:14px 0 10px;line-height:1.15;">${p.title}</h1>
     <div style="font-size:12.5px;color:var(--muted);margin-bottom:32px;display:flex;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--border);">
-      <span>By <strong style="color:var(--ink)">Prof. Rajeev Kumar Singh</strong></span>
-      <span>${p.date}</span><span>${p.readTime} min read</span>
-    </div>
-    <div style="font-size:56px;margin-bottom:32px;text-align:center;opacity:0.85;">${p.emoji}</div>
-    ${paras}`;
+      <span>By <strong style="color:var(--ink)">Prof. Rajeev Kumar Singh</strong></span><span>${p.date}</span><span>${p.readTime} min read</span></div>
+    <div style="font-size:52px;margin-bottom:28px;text-align:center;opacity:0.85;">${p.emoji}</div>${paras}`;
 }
-function closeBlogPost() {
-  document.getElementById('blogListView').style.display = '';
+function closeBlogPost(){
+  document.getElementById('blogListView').style.display='';
   document.getElementById('blogPostView').classList.remove('open');
 }
 
+/* ── PUBLICATIONS ── */
+function addPublicationModal(){
+  const title=document.getElementById('m_pubTitle').value.trim();
+  if(!title){showToast('Title required.');return;}
+  const authors=document.getElementById('m_pubAuthors').value.trim();
+  const venue=document.getElementById('m_pubVenue').value.trim();
+  const journal=document.getElementById('m_pubJournal').value.trim();
+  const year=document.getElementById('m_pubYear').value.trim();
+  const cites=document.getElementById('m_pubCites').value.trim();
+  const doi=document.getElementById('m_pubDoi').value.trim();
+  const card=document.createElement('div'); card.className='pub-card';
+  card.innerHTML=`<button class="pub-del-btn" onclick="this.closest('.pub-card').remove();showToast('Publication removed.')">✕</button>
+    <div class="pub-venue">${venue||'Journal · '+year}</div>
+    <div class="pub-title">${title}</div>
+    <div class="pub-authors">${authors}</div>
+    <div class="pub-meta"><span>${journal}</span>${cites?`<span class="pub-cite">📊 ${cites} citations</span>`:''}<span>${year}</span></div>
+    ${doi?`<div class="pub-links"><a href="${doi}" target="_blank" class="pub-link">DOI</a></div>`:''}`;
+  document.getElementById('pubList').prepend(card);
+  ['m_pubTitle','m_pubAuthors','m_pubVenue','m_pubJournal','m_pubYear','m_pubCites','m_pubDoi'].forEach(id=>document.getElementById(id).value='');
+  closeModal('addPubModal'); showToast('Publication added!');
+}
+// Also handle the inline pub admin form
+function addPublication(){
+  const title=document.getElementById('pubTitle').value.trim();
+  if(!title){showToast('Title required.');return;}
+  const authors=document.getElementById('pubAuthors').value.trim();
+  const venue=document.getElementById('pubVenue').value.trim();
+  const journal=document.getElementById('pubJournal').value.trim();
+  const year=document.getElementById('pubYear').value.trim();
+  const cites=document.getElementById('pubCites').value.trim();
+  const doi=document.getElementById('pubDoi').value.trim();
+  const card=document.createElement('div'); card.className='pub-card';
+  card.innerHTML=`<button class="pub-del-btn" style="display:block;" onclick="this.closest('.pub-card').remove();showToast('Removed.')">✕</button>
+    <div class="pub-venue">${venue||year}</div>
+    <div class="pub-title">${title}</div>
+    <div class="pub-authors">${authors}</div>
+    <div class="pub-meta"><span>${journal}</span>${cites?`<span class="pub-cite">📊 ${cites} citations</span>`:''}<span>${year}</span></div>
+    ${doi?`<div class="pub-links"><a href="${doi}" target="_blank" class="pub-link">DOI</a></div>`:''}`;
+  document.getElementById('pubList').prepend(card);
+  ['pubTitle','pubAuthors','pubVenue','pubJournal','pubYear','pubCites','pubDoi'].forEach(id=>document.getElementById(id).value='');
+  showToast('Publication added!');
+}
+
 /* ── COURSES ── */
-function addCourse() {
-  const name  = document.getElementById('courseName').value.trim();
-  const code  = document.getElementById('courseCode').value.trim();
-  const desc  = document.getElementById('courseDesc').value.trim();
-  const level = document.getElementById('courseLevel').value;
-  const ctype = document.getElementById('courseCtype').value;
-  const icon  = document.getElementById('courseIcon').value.trim() || '🎓';
-  if (!name) { showToast('Please enter a course name.'); return; }
-  const card = document.createElement('div'); card.className = 'c-card';
-  card.innerHTML = `
-    <div class="c-ic">${icon}</div>
-    <div class="c-code">${code || 'SNU CSE · Active'}</div>
-    <div class="c-name">${name}</div>
-    <div class="c-desc">${desc}</div>
-    <div class="c-meta"><span class="c-tag">${level}</span><span class="c-tag">${ctype}</span><span class="c-tag">Active</span></div>`;
+function addCourseModal(){
+  const name=document.getElementById('m_courseName').value.trim();
+  if(!name){showToast('Course name required.');return;}
+  const code=document.getElementById('m_courseCode').value.trim();
+  const desc=document.getElementById('m_courseDesc').value.trim();
+  const level=document.getElementById('m_courseLevel').value;
+  const ctype=document.getElementById('m_courseCtype').value;
+  const icon=document.getElementById('m_courseIcon').value.trim()||'🎓';
+  const cid='c-dyn-'+(courseIdCounter++);
+  const card=document.createElement('div'); card.className='c-card'; card.id=cid;
+  card.innerHTML=`<div class="c-ic">${icon}</div><div class="c-code">${code||'SNU CSE · Active'}</div>
+    <div class="c-name">${name}</div><div class="c-desc">${desc}</div>
+    <div class="c-meta"><span class="c-tag">${level}</span><span class="c-tag">${ctype}</span><span class="c-tag">Active</span></div>
+    <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('${cid}')">🗑 Delete</button></div>`;
   document.getElementById('coursesList').appendChild(card);
-  ['courseName','courseCode','courseDesc','courseIcon'].forEach(id => document.getElementById(id).value='');
+  ['m_courseName','m_courseCode','m_courseDesc','m_courseIcon'].forEach(id=>document.getElementById(id).value='');
+  closeModal('addCourseModal'); showToast('Course published!');
+}
+function addCourse(){
+  const name=document.getElementById('courseName').value.trim();
+  if(!name){showToast('Name required.');return;}
+  const code=document.getElementById('courseCode').value.trim();
+  const desc=document.getElementById('courseDesc').value.trim();
+  const level=document.getElementById('courseLevel').value;
+  const ctype=document.getElementById('courseCtype').value;
+  const icon=document.getElementById('courseIcon').value.trim()||'🎓';
+  const cid='c-dyn-'+(courseIdCounter++);
+  const card=document.createElement('div'); card.className='c-card'; card.id=cid;
+  card.innerHTML=`<div class="c-ic">${icon}</div><div class="c-code">${code||'SNU CSE · Active'}</div>
+    <div class="c-name">${name}</div><div class="c-desc">${desc}</div>
+    <div class="c-meta"><span class="c-tag">${level}</span><span class="c-tag">${ctype}</span><span class="c-tag">Active</span></div>
+    <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('${cid}')">🗑 Delete</button></div>`;
+  document.getElementById('coursesList').appendChild(card);
+  ['courseName','courseCode','courseDesc','courseIcon'].forEach(id=>document.getElementById(id).value='');
   showToast('Course published!');
 }
 
 /* ── EVENTS ── */
-function addEvent() {
-  const title    = document.getElementById('eventTitle').value.trim();
-  const type     = document.getElementById('eventType').value;
-  const day      = document.getElementById('eventDay').value.trim();
-  const month    = document.getElementById('eventMonth').value.trim();
-  const location = document.getElementById('eventLocation').value.trim();
-  const desc     = document.getElementById('eventDesc').value.trim();
-  if (!title) { showToast('Please enter an event title.'); return; }
-  const card = document.createElement('div'); card.className = 'ev-card';
-  card.innerHTML = `
-    <div class="ev-cal"><div class="ev-day">${day||'--'}</div><div class="ev-mon">${month||''}</div></div>
-    <div>
-      <span class="ev-badge ${type}">${type.charAt(0).toUpperCase()+type.slice(1)}</span>
-      <div class="ev-title">${title}</div>
-      <div class="ev-desc">${desc}</div>
-      ${location ? `<div class="ev-loc">📍 <strong>${location}</strong></div>` : ''}
-    </div>`;
+function addEventModal(){
+  const title=document.getElementById('m_evTitle').value.trim();
+  if(!title){showToast('Title required.');return;}
+  const type=document.getElementById('m_evType').value;
+  const day=document.getElementById('m_evDay').value.trim();
+  const month=document.getElementById('m_evMonth').value.trim();
+  const loc=document.getElementById('m_evLocation').value.trim();
+  const desc=document.getElementById('m_evDesc').value.trim();
+  const eid='ev-dyn-'+(evIdCounter++);
+  const card=document.createElement('div'); card.className='ev-card'; card.id=eid;
+  card.innerHTML=`<div class="ev-cal"><div class="ev-day">${day||'--'}</div><div class="ev-mon">${month||''}</div></div>
+    <div><span class="ev-badge ${type}">${type.charAt(0).toUpperCase()+type.slice(1)}</span>
+    <div class="ev-title">${title}</div><div class="ev-desc">${desc}</div>
+    ${loc?`<div class="ev-loc">📍 <strong>${loc}</strong></div>`:''}</div>
+    <div class="card-admin-bar" style="grid-column:1/-1;"><button class="ca-btn del" onclick="deleteCard('${eid}')">🗑 Delete</button></div>`;
   document.getElementById('eventsList').prepend(card);
-  ['eventTitle','eventDay','eventMonth','eventLocation','eventDesc'].forEach(id => document.getElementById(id).value='');
-  showToast('Event added!');
+  ['m_evTitle','m_evDay','m_evMonth','m_evLocation','m_evDesc'].forEach(id=>document.getElementById(id).value='');
+  closeModal('addEventModal'); showToast('Event added!');
 }
 
-/* ── KEYBOARD SHORTCUTS ── */
-document.getElementById('adminPass').addEventListener('keydown', e => { if(e.key==='Enter') adminLogin(); });
+/* ── FOCUS AREA ── */
+function addFocusModal(){
+  const title=document.getElementById('m_focusTitle').value.trim();
+  if(!title){showToast('Title required.');return;}
+  const icon=document.getElementById('m_focusIcon').value.trim()||'🔬';
+  const desc=document.getElementById('m_focusDesc').value.trim();
+  const fid='focus-dyn-'+(focusIdCounter++);
+  const card=document.createElement('div'); card.className='r-card'; card.id=fid;
+  card.innerHTML=`<div class="r-ic">${icon}</div><div class="r-t">${title}</div><div class="r-d">${desc}</div>
+    <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('${fid}')">🗑 Remove</button></div>`;
+  document.getElementById('labFocusGrid').appendChild(card);
+  ['m_focusTitle','m_focusIcon','m_focusDesc'].forEach(id=>document.getElementById(id).value='');
+  closeModal('addFocusModal'); showToast('Focus area added!');
+}
+
+/* ── MEMBER ── */
+function addMemberModal(){
+  const name=document.getElementById('m_memName').value.trim();
+  if(!name){showToast('Name required.');return;}
+  const photo=document.getElementById('m_memPhoto').value.trim();
+  const scholar=document.getElementById('m_memScholar').value.trim();
+  const linkedin=document.getElementById('m_memLinkedin').value.trim();
+  const initials=(document.getElementById('m_memInitials').value.trim()||name.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase());
+  const colors=['#0D1B2A','#4A148C','#880E4F','#006064','#2E7D32','#1A3F79','#E65100','#4E342E','#7A6010'];
+  const color=colors[memberIdCounter%colors.length];
+  const mid='mem-dyn-'+(memberIdCounter++);
+  const avatarHtml=photo
+    ?`<div class="mem-av"><img src="${photo}" alt="${name}" onerror="this.parentElement.outerHTML='<div class=\'mem-av-fb\' style=\'background:${color};\'>${initials}</div>'"></div>`
+    :`<div class="mem-av-fb" style="background:${color};">${initials}</div>`;
+  const linksHtml=[
+    scholar?`<a class="mem-link" href="${scholar}" target="_blank">Scholar</a>`:'',
+    linkedin?`<a class="mem-link" href="${linkedin}" target="_blank">LinkedIn</a>`:''
+  ].join('');
+  const card=document.createElement('div'); card.className='mem-card'; card.id=mid;
+  card.innerHTML=`${avatarHtml}<div class="mem-name">${name}</div>
+    <div class="mem-role">${currentMemberRole}</div>
+    <div class="mem-links">${linksHtml}</div>
+    <div class="card-admin-bar"><button class="ca-btn del" onclick="deleteCard('${mid}')">🗑 Remove</button></div>`;
+  document.getElementById(currentMemberTarget).appendChild(card);
+  ['m_memName','m_memPhoto','m_memScholar','m_memLinkedin','m_memInitials'].forEach(id=>document.getElementById(id).value='');
+  closeModal('addMemberModal'); showToast('Member added!');
+}
+
+/* ── KEYBOARD ── */
+document.getElementById('adminPass').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin();});
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
 </script>
 </body>
 </html>
